@@ -1,0 +1,2892 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Riitz Bakehouse | Freshly Baked Happiness in Dehradun</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* =========================================================
+           1. BASE RESET & HEADER NAVIGATION
+           ========================================================= */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: #FFFDF8;
+            color: #2D1810;
+            font-size: 16px;
+            line-height: 1.55;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, .brand-name {
+            font-family: 'Fraunces', Georgia, serif;
+            color: #2D1810;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button, input {
+            font-family: inherit;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 120;
+            background-color: #FFFDF8;
+            border-bottom: 2.5px solid #2D1810;
+        }
+
+        .header-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            min-height: 76px;
+            gap: 16px;
+        }
+
+        .brand-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: none;
+            border: none;
+            padding: 0;
+            flex-shrink: 0;
+        }
+
+        .brand-logo-svg {
+            width: 48px;
+            height: 48px;
+            flex-shrink: 0;
+        }
+
+        .brand-name {
+            font-size: 20px;
+            font-weight: 900;
+            letter-spacing: -0.4px;
+            white-space: nowrap;
+        }
+
+        .main-nav {
+            display: none;
+        }
+
+        .nav-list {
+            list-style: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-tab {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 15px;
+            font-weight: 700;
+            line-height: 1;
+            padding: 10px 16px;
+            border-radius: 999px;
+            background: transparent;
+            color: #2D1810;
+            border: 2px solid transparent;
+            white-space: nowrap;
+            transition: background-color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .nav-tab:hover {
+            background-color: #FDF2E3;
+            border-color: #2D1810;
+        }
+
+        .nav-tab.active {
+            background-color: #F6A6B8;
+            border-color: #2D1810;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-shrink: 0;
+        }
+
+        .nav-order-btn {
+            display: none;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: 700;
+            line-height: 1;
+            padding: 11px 20px;
+            border-radius: 999px;
+            background-color: #FAD2A8;
+            color: #2D1810;
+            border: 2px solid #2D1810;
+            box-shadow: 3px 3px 0px #2D1810;
+            white-space: nowrap;
+            transition: transform 0.2s ease, background-color 0.2s ease;
+        }
+
+        .nav-order-btn:hover {
+            background-color: #F6A6B8;
+            transform: translateY(-2px);
+        }
+
+        .menu-toggle {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 15px;
+            font-weight: 700;
+            line-height: 1;
+            padding: 10px 18px;
+            border-radius: 999px;
+            background-color: #FAD2A8;
+            color: #2D1810;
+            border: 2px solid #2D1810;
+            box-shadow: 3px 3px 0px #2D1810;
+        }
+
+        /* Mobile Navigation Drawer */
+        .mobile-nav-drawer {
+            display: none;
+            background-color: #FFFDF8;
+            border-top: 2px solid #2D1810;
+            padding: 14px 20px 20px 20px;
+        }
+
+        .mobile-nav-drawer.open {
+            display: block;
+        }
+
+        .mobile-nav-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .mobile-nav-list .nav-tab {
+            width: 100%;
+            justify-content: flex-start;
+            padding: 12px 18px;
+            border: 2px solid #2D1810;
+            background-color: #FDF2E3;
+        }
+
+        .mobile-nav-list .nav-tab.active {
+            background-color: #F6A6B8;
+        }
+
+        /* =========================================================
+           2. SHARED PILL BUTTON SYSTEM
+           ========================================================= */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            font-weight: 700;
+            line-height: 1;
+            padding: 14px 26px;
+            border-radius: 999px;
+            border: 2.5px solid #2D1810;
+            box-shadow: 4px 4px 0px #2D1810;
+            white-space: nowrap;
+            transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 5px 5px 0px #2D1810;
+        }
+
+        .btn-primary {
+            background-color: #2D1810;
+            color: #FFFDF8;
+        }
+
+        .btn-primary:hover {
+            background-color: #F6A6B8;
+            color: #2D1810;
+        }
+
+        .btn-secondary {
+            background-color: #FAD2A8;
+            color: #2D1810;
+        }
+
+        .btn-secondary:hover {
+            background-color: #F6A6B8;
+        }
+
+        .btn-outline {
+            background-color: #FFFDF8;
+            color: #2D1810;
+        }
+
+        .btn-outline:hover {
+            background-color: #FBE28A;
+        }
+
+        .btn-small {
+            font-size: 14px;
+            padding: 10px 18px;
+            background-color: #FAD2A8;
+            color: #2D1810;
+            box-shadow: 3px 3px 0px #2D1810;
+        }
+
+        .btn-small:hover {
+            background-color: #F6A6B8;
+        }
+
+        .btn-card-order {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: 700;
+            line-height: 1;
+            padding: 10px 20px;
+            border-radius: 999px;
+            background-color: #2D1810;
+            color: #FFFDF8;
+            border: 2px solid #2D1810;
+            transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+        }
+
+        .btn-card-order:hover {
+            background-color: #FFFDF8;
+            color: #2D1810;
+            transform: translateY(-1px);
+        }
+
+        .btn-full {
+            width: 100%;
+        }
+
+        /* Page View Switching */
+        .page-view {
+            display: none;
+        }
+
+        .page-view.active-view {
+            display: block;
+        }
+
+        /* =========================================================
+           3. FULL-VIEWPORT CENTERED CRUMBOP HERO WITH FLOATING TREATS
+           ========================================================= */
+        .hero-section {
+            position: relative;
+            width: 100%;
+            min-height: 92vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 56px 20px 64px 20px;
+            background-color: #FFFDF8;
+            background-image: radial-gradient(circle at 50% 42%, #FBE28A 0%, #FAD2A8 34%, #F6A6B8 62%, #FFFDF8 90%);
+            border-bottom: 2.5px solid #2D1810;
+            overflow: hidden;
+        }
+
+        /* Cute Floating Background Stickers */
+        .bg-sticker {
+            position: absolute;
+            pointer-events: none;
+            z-index: 1;
+            animation: gentleFloat 4.2s ease-in-out infinite;
+        }
+
+        .bg-sticker-1 {
+            top: 10%;
+            left: 7%;
+            width: 56px;
+            height: 56px;
+            animation-delay: 0s;
+        }
+
+        .bg-sticker-2 {
+            top: 14%;
+            right: 8%;
+            width: 60px;
+            height: 60px;
+            animation-delay: 1.1s;
+        }
+
+        .bg-sticker-3 {
+            bottom: 14%;
+            left: 9%;
+            width: 58px;
+            height: 58px;
+            animation-delay: 1.8s;
+        }
+
+        .bg-sticker-4 {
+            bottom: 16%;
+            right: 8%;
+            width: 54px;
+            height: 54px;
+            animation-delay: 0.7s;
+        }
+
+        .bg-sticker-5 {
+            top: 46%;
+            left: 3%;
+            width: 44px;
+            height: 44px;
+            animation-delay: 2.3s;
+        }
+
+        .bg-sticker-6 {
+            top: 44%;
+            right: 4%;
+            width: 46px;
+            height: 46px;
+            animation-delay: 1.5s;
+        }
+
+        .hero-center-wrap {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            max-width: 960px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .hero-kicker {
+            display: inline-block;
+            background-color: #FBE28A;
+            color: #2D1810;
+            border: 2px solid #2D1810;
+            border-radius: 999px;
+            padding: 7px 18px;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            margin-bottom: 18px;
+            box-shadow: 3px 3px 0px #2D1810;
+        }
+
+        .hero-title {
+            font-size: 44px;
+            font-weight: 900;
+            line-height: 1.04;
+            letter-spacing: -1px;
+            max-width: 820px;
+            margin: 0 auto 18px auto;
+        }
+
+        .hero-subtitle {
+            font-size: 17px;
+            font-weight: 500;
+            color: #2D1810;
+            max-width: 580px;
+            margin: 0 auto 26px auto;
+        }
+
+        .hero-cta-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 34px;
+        }
+
+        /* Floating Trio: Cupcake, Brownie & Cookie */
+        .hero-treats-stage {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 18px;
+            width: 100%;
+            max-width: 780px;
+            margin: 0 auto;
+        }
+
+        .hero-treat-card {
+            background-color: #FFFDF8;
+            border: 2.5px solid #2D1810;
+            border-radius: 24px;
+            padding: 14px 18px;
+            box-shadow: 5px 5px 0px #2D1810;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 195px;
+            animation: gentleFloat 3.8s ease-in-out infinite;
+        }
+
+        .hero-treat-card.treat-cupcake {
+            background-color: #F6A6B8;
+            animation-delay: 0s;
+        }
+
+        .hero-treat-card.treat-brownie {
+            background-color: #FAD2A8;
+            animation-delay: 0.8s;
+        }
+
+        .hero-treat-card.treat-cookie {
+            background-color: #FFFDF8;
+            animation-delay: 1.5s;
+        }
+
+        .hero-treat-svg {
+            width: 128px;
+            height: 128px;
+            margin-bottom: 8px;
+        }
+
+        .hero-treat-pill {
+            font-size: 13px;
+            font-weight: 700;
+            background-color: #FFFDF8;
+            border: 2px solid #2D1810;
+            border-radius: 999px;
+            padding: 4px 14px;
+        }
+
+        .treat-cookie .hero-treat-pill {
+            background-color: #FBE28A;
+        }
+
+        @keyframes gentleFloat {
+            0% {
+                transform: translateY(0px) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-10px) rotate(2deg);
+            }
+            100% {
+                transform: translateY(0px) rotate(0deg);
+            }
+        }
+
+        /* =========================================================
+           4. SCROLLING MARQUEE TICKER (ONLY 2 SECTIONS)
+           ========================================================= */
+        .marquee-strip {
+            background-color: #2D1810;
+            color: #FFFDF8;
+            padding: 14px 0;
+            overflow: hidden;
+            white-space: nowrap;
+            border-bottom: 2.5px solid #2D1810;
+        }
+
+        .marquee-track {
+            display: inline-block;
+            color: #FFFDF8;
+            font-size: 17px;
+            font-weight: 900;
+            letter-spacing: 1px;
+            animation: bakeryMarquee 20s linear infinite;
+        }
+
+        .marquee-star {
+            color: #FBE28A;
+            margin: 0 22px;
+        }
+
+        @keyframes bakeryMarquee {
+            0% {
+                transform: translateX(0%);
+            }
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+
+        /* =========================================================
+           5. INNER PAGE BANNERS & SECTION WRAPPERS
+           ========================================================= */
+        .page-banner {
+            background-color: #FAD2A8;
+            background-image: radial-gradient(circle at 50% 50%, #FBE28A 0%, #FAD2A8 65%, #F6A6B8 100%);
+            border-bottom: 2.5px solid #2D1810;
+            padding: 52px 20px;
+            text-align: center;
+        }
+
+        .page-title {
+            font-size: 42px;
+            font-weight: 900;
+            line-height: 1.08;
+            margin-bottom: 10px;
+        }
+
+        .page-subtitle {
+            font-size: 16px;
+            font-weight: 500;
+            max-width: 580px;
+            margin: 0 auto;
+        }
+
+        .section-block {
+            padding: 64px 0;
+        }
+
+        .section-tinted {
+            background-color: #FDF2E3;
+            border-top: 2.5px solid #2D1810;
+            border-bottom: 2.5px solid #2D1810;
+        }
+
+        .section-heading-box {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .section-pill {
+            display: inline-block;
+            background-color: #F6A6B8;
+            border: 2px solid #2D1810;
+            border-radius: 999px;
+            padding: 4px 14px;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            margin-bottom: 10px;
+            box-shadow: 2px 2px 0px #2D1810;
+        }
+
+        .section-title {
+            font-size: 34px;
+            font-weight: 900;
+            line-height: 1.12;
+            margin-bottom: 8px;
+        }
+
+        .section-subtitle {
+            font-size: 16px;
+            max-width: 560px;
+            margin: 0 auto;
+        }
+
+        /* =========================================================
+           6. PRODUCT CARDS (RIITZ LOGO COLORS + CRUMBOP STRUCTURE)
+           - Warm Cream (#FFFDF8), Rose Pink (#F6A6B8), Warm Peach (#FAD2A8)
+           ========================================================= */
+        .card-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 24px;
+        }
+
+        .product-card {
+            border: 2.5px solid #2D1810;
+            border-radius: 20px;
+            padding: 14px;
+            box-shadow: 4px 4px 0px #2D1810;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 6px 6px 0px #2D1810;
+        }
+
+        .product-card.hidden {
+            display: none;
+        }
+
+        .card-cream {
+            background-color: #FFFDF8;
+        }
+
+        .card-rose {
+            background-color: #F6A6B8;
+        }
+
+        .card-peach {
+            background-color: #FAD2A8;
+        }
+
+        .product-img-frame {
+            position: relative;
+            border: 2px solid #2D1810;
+            border-radius: 14px;
+            height: 225px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 14px 14px 36px 14px;
+            margin-bottom: 14px;
+        }
+
+        .card-cream .product-img-frame {
+            background-color: #FDF2E3;
+        }
+
+        .card-rose .product-img-frame {
+            background-color: #F9BFCB;
+        }
+
+        .card-peach .product-img-frame {
+            background-color: #FCE0C1;
+        }
+
+        .product-img-frame svg {
+            width: 150px;
+            height: 150px;
+        }
+
+        .product-img-frame .bake-photo {
+            max-width: 100%;
+            max-height: 165px;
+            width: auto;
+            height: auto;
+            object-fit: cover;
+            border-radius: 10px;
+            border: 2px solid #2D1810;
+            background-color: #FFFDF8;
+        }
+
+        .slider-stage .bake-photo {
+            max-width: 100%;
+            max-height: 215px;
+            width: auto;
+            height: auto;
+            object-fit: cover;
+            border-radius: 12px;
+            border: 2px solid #2D1810;
+        }
+
+        .baker-card .bake-photo {
+            width: 170px;
+            height: 170px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 3px solid #2D1810;
+            margin: 0 auto 14px auto;
+            display: block;
+            background-color: #FFFDF8;
+        }
+
+        .brand-logo-img {
+            width: 48px;
+            height: 48px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 2px solid #2D1810;
+            flex-shrink: 0;
+            background-color: #F6A6B8;
+        }
+
+        .multi-photo-controls {
+            position: absolute;
+            bottom: 8px;
+            left: 10px;
+            right: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .photo-nav-btn {
+            font-size: 11px;
+            font-weight: 700;
+            line-height: 1;
+            padding: 5px 10px;
+            border-radius: 999px;
+            background-color: #FFFDF8;
+            color: #2D1810;
+            border: 1.5px solid #2D1810;
+            transition: background-color 0.2s ease;
+        }
+
+        .photo-nav-btn:hover {
+            background-color: #FBE28A;
+        }
+
+        .photo-dots-row {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .photo-dot {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            border: 1.5px solid #2D1810;
+            background-color: #FFFDF8;
+            padding: 0;
+        }
+
+        .photo-dot.active {
+            background-color: #2D1810;
+        }
+
+        .photo-angle-tag {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            font-size: 11px;
+            font-weight: 700;
+            background-color: #FFFDF8;
+            border: 1.5px solid #2D1810;
+            border-radius: 999px;
+            padding: 3px 9px;
+        }
+
+        .event-badge {
+            display: inline-block;
+            align-self: flex-start;
+            background-color: #FBE28A;
+            color: #2D1810;
+            border: 2px solid #2D1810;
+            border-radius: 999px;
+            padding: 4px 12px;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            box-shadow: 2px 2px 0px #2D1810;
+        }
+
+        .limited-badge {
+            display: inline-block;
+            align-self: flex-start;
+            background-color: #2D1810;
+            color: #FBE28A;
+            border: 1.5px solid #2D1810;
+            border-radius: 999px;
+            padding: 3px 11px;
+            font-size: 11px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .card-body {
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+            padding: 0 4px 4px 4px;
+        }
+
+        .card-title {
+            font-size: 22px;
+            font-weight: 900;
+            line-height: 1.2;
+            margin-bottom: 6px;
+        }
+
+        .card-desc {
+            font-size: 14px;
+            margin-bottom: 18px;
+            flex-grow: 1;
+        }
+
+        .card-footer-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-top: auto;
+        }
+
+        .card-price {
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        /* =========================================================
+           7. PHOTO SLIDER, HIGHLIGHTS & TESTIMONIALS
+           ========================================================= */
+        .slider-wrapper {
+            max-width: 760px;
+            margin: 0 auto;
+        }
+
+        .slider-frame {
+            background-color: #FFFDF8;
+            border: 2.5px solid #2D1810;
+            border-radius: 22px;
+            padding: 16px;
+            box-shadow: 5px 5px 0px #2D1810;
+        }
+
+        .slider-stage {
+            height: 260px;
+            background-color: #F6A6B8;
+            border: 2px solid #2D1810;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .slider-stage svg {
+            width: 195px;
+            height: 195px;
+        }
+
+        .slider-caption {
+            padding: 18px 6px 4px 6px;
+        }
+
+        .slider-tag {
+            display: inline-block;
+            background-color: #FBE28A;
+            border: 2px solid #2D1810;
+            border-radius: 999px;
+            padding: 3px 12px;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .slider-title {
+            font-size: 24px;
+            font-weight: 900;
+            margin-bottom: 6px;
+        }
+
+        .slider-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 16px;
+        }
+
+        .slider-counter {
+            font-weight: 700;
+            background-color: #FFFDF8;
+            border: 2px solid #2D1810;
+            border-radius: 999px;
+            padding: 7px 18px;
+            box-shadow: 3px 3px 0px #2D1810;
+        }
+
+        .three-col-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 24px;
+        }
+
+        .info-card {
+            border: 2.5px solid #2D1810;
+            border-radius: 20px;
+            padding: 24px;
+            box-shadow: 4px 4px 0px #2D1810;
+        }
+
+        .step-pill {
+            display: inline-block;
+            background-color: #2D1810;
+            color: #FFFDF8;
+            border-radius: 999px;
+            padding: 4px 12px;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .testimonial-stars {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .testimonial-quote {
+            font-style: italic;
+            margin-bottom: 12px;
+            font-weight: 500;
+        }
+
+        /* =========================================================
+           8. ABOUT PAGE SPLIT & MENU FILTER / TABLE
+           ========================================================= */
+        .two-col-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 32px;
+            align-items: start;
+        }
+
+        .baker-card {
+            background-color: #F6A6B8;
+            border: 2.5px solid #2D1810;
+            border-radius: 22px;
+            padding: 28px 22px;
+            text-align: center;
+            box-shadow: 5px 5px 0px #2D1810;
+        }
+
+        .baker-card svg {
+            width: 190px;
+            height: 190px;
+            margin: 0 auto 14px auto;
+        }
+
+        .baker-card-name {
+            font-family: 'Fraunces', Georgia, serif;
+            font-size: 24px;
+            font-weight: 900;
+            margin-bottom: 4px;
+        }
+
+        .body-para {
+            margin-bottom: 16px;
+            max-width: 580px;
+        }
+
+        .filter-bar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 34px;
+        }
+
+        .filter-btn {
+            font-size: 14px;
+            font-weight: 700;
+            line-height: 1;
+            padding: 11px 20px;
+            border-radius: 999px;
+            background-color: #FFFDF8;
+            color: #2D1810;
+            border: 2px solid #2D1810;
+            box-shadow: 3px 3px 0px #2D1810;
+            transition: background-color 0.2s ease, transform 0.2s ease;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background-color: #F6A6B8;
+            transform: translateY(-2px);
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+            border: 2.5px solid #2D1810;
+            border-radius: 18px;
+            box-shadow: 4px 4px 0px #2D1810;
+            background-color: #FFFDF8;
+        }
+
+        .menu-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .menu-table th,
+        .menu-table td {
+            border-bottom: 2px solid #2D1810;
+            border-right: 2px solid #2D1810;
+            padding: 14px 16px;
+            text-align: left;
+            font-size: 15px;
+        }
+
+        .menu-table th:last-child,
+        .menu-table td:last-child {
+            border-right: none;
+        }
+
+        .menu-table thead th {
+            background-color: #2D1810;
+            color: #FFFDF8;
+            font-weight: 700;
+        }
+
+        .menu-table tfoot td {
+            background-color: #FAD2A8;
+            font-weight: 700;
+            border-bottom: none;
+        }
+
+        /* =========================================================
+           9. CONTACT PAGE CARDS & VALIDATED ORDER FORM
+           ========================================================= */
+        .contact-panel {
+            background-color: #FDF2E3;
+            border: 2.5px solid #2D1810;
+            border-radius: 22px;
+            padding: 28px;
+            box-shadow: 5px 5px 0px #2D1810;
+        }
+
+        .form-panel {
+            background-color: #FAD2A8;
+            border: 2.5px solid #2D1810;
+            border-radius: 22px;
+            padding: 28px;
+            box-shadow: 5px 5px 0px #2D1810;
+        }
+
+        .info-block {
+            margin-top: 18px;
+            padding-top: 16px;
+            border-top: 2px solid #2D1810;
+        }
+
+        .info-heading {
+            font-size: 20px;
+            font-weight: 900;
+            margin-bottom: 6px;
+        }
+
+        .info-text {
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .info-text a {
+            text-decoration: underline;
+        }
+
+        .info-note {
+            font-size: 14px;
+            margin-bottom: 12px;
+        }
+
+        .quick-btn-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-label {
+            display: block;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 11px 14px;
+            font-size: 15px;
+            border: 2px solid #2D1810;
+            border-radius: 12px;
+            background-color: #FFFDF8;
+            color: #2D1810;
+        }
+
+        .radio-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .choice-label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        .form-feedback {
+            margin-top: 14px;
+            padding: 12px 14px;
+            border-radius: 12px;
+            font-weight: 700;
+            display: none;
+            border: 2px solid #2D1810;
+        }
+
+        .form-feedback.error {
+            display: block;
+            background-color: #F6A6B8;
+            color: #2D1810;
+        }
+
+        .form-feedback.success {
+            display: block;
+            background-color: #FBE28A;
+            color: #2D1810;
+        }
+
+        /* =========================================================
+           10. CTA BANNER, STICKY WHATSAPP & FOOTER
+           ========================================================= */
+        .cta-banner {
+            background-color: #F6A6B8;
+            padding: 52px 0;
+            border-top: 2.5px solid #2D1810;
+        }
+
+        .cta-inner {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .cta-title {
+            font-size: 32px;
+            font-weight: 900;
+            margin-bottom: 8px;
+        }
+
+        .cta-desc {
+            max-width: 560px;
+            font-weight: 500;
+        }
+
+        .cta-btn-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .sticky-whatsapp {
+            position: fixed;
+            bottom: 18px;
+            right: 18px;
+            z-index: 110;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #2D1810;
+            color: #FFFDF8;
+            padding: 12px 20px;
+            border-radius: 999px;
+            border: 2px solid #2D1810;
+            box-shadow: 4px 4px 0px #FAD2A8;
+            font-size: 14px;
+            font-weight: 700;
+            line-height: 1;
+            transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+        }
+
+        .sticky-whatsapp:hover {
+            background-color: #FBE28A;
+            color: #2D1810;
+            transform: translateY(-2px);
+        }
+
+        .site-footer {
+            background-color: #2D1810;
+            color: #FFFDF8;
+            padding-top: 52px;
+            border-top: 2.5px solid #2D1810;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 28px;
+            padding-bottom: 36px;
+        }
+
+        .footer-heading {
+            font-size: 22px;
+            color: #FBE28A;
+            margin-bottom: 12px;
+        }
+
+        .footer-text {
+            font-size: 15px;
+            margin-bottom: 8px;
+            color: #FFFDF8;
+        }
+
+        .footer-text a,
+        .footer-link-btn {
+            color: #FAD2A8;
+            font-weight: 600;
+        }
+
+        .footer-text a:hover,
+        .footer-link-btn:hover {
+            text-decoration: underline;
+        }
+
+        .footer-links {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .footer-link-btn {
+            background: none;
+            border: none;
+            padding: 0;
+            font-size: 15px;
+            text-align: left;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #4E302A;
+            text-align: center;
+            padding: 16px 20px;
+            font-size: 14px;
+        }
+
+        /* =========================================================
+           11. GANACHE SLIDE-UP SCROLL REVEAL & CURSOR SPRINKLES
+           ========================================================= */
+        .reveal {
+            opacity: 1;
+            transform: translateY(0);
+            transition: opacity 0.65s ease, transform 0.65s ease;
+        }
+
+        .reveal.before-scroll {
+            opacity: 0;
+            transform: translateY(28px);
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        #sprinkle-layer {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 250;
+            overflow: hidden;
+        }
+
+        .cursor-sprinkle {
+            position: fixed;
+            width: 9px;
+            height: 4.5px;
+            border-radius: 3px;
+            border: 1px solid #2D1810;
+            pointer-events: none;
+            z-index: 250;
+            opacity: 1;
+            transform: translate(0, 0) rotate(0deg);
+            transition: transform 0.75s ease-out, opacity 0.75s ease-out;
+        }
+
+        /* =========================================================
+           12. RESPONSIVE BREAKPOINTS (MOBILE-FIRST MIN-WIDTH)
+           ========================================================= */
+        @media (min-width: 768px) {
+            .menu-toggle,
+            .mobile-nav-drawer {
+                display: none !important;
+            }
+
+            .main-nav {
+                display: block;
+            }
+
+            .nav-order-btn {
+                display: inline-flex;
+            }
+
+            .hero-title {
+                font-size: 62px;
+            }
+
+            .hero-treat-card {
+                width: 220px;
+            }
+
+            .card-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .three-col-grid,
+            .footer-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .two-col-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .cta-inner {
+                flex-direction: row;
+                justify-content: space-between;
+                align-items: center;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .card-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Falling Bakery Sprinkles Container -->
+    <div id="sprinkle-layer"></div>
+
+    <!-- Sticky Header & Properly Aligned Navigation -->
+    <header class="site-header">
+        <div class="container header-inner">
+            <button type="button" class="brand-btn" data-page="home">
+                <img src="images/Logo.png" alt="Riitz Bakehouse Logo" class="brand-logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                <svg class="brand-logo-svg" style="display:none;" viewBox="0 0 100 100" aria-label="Riitz Bakehouse Logo">
+                    <circle cx="50" cy="50" r="46" fill="#F6A6B8" stroke="#2D1810" stroke-width="4"/>
+                    <circle cx="50" cy="50" r="37" fill="#FFFDF8" stroke="#2D1810" stroke-width="2.5" stroke-dasharray="4 3"/>
+                    <polygon points="34,56 66,56 61,76 39,76" fill="#FAD2A8" stroke="#2D1810" stroke-width="3" stroke-linejoin="round"/>
+                    <line x1="43" y1="56" x2="45" y2="76" stroke="#2D1810" stroke-width="2"/>
+                    <line x1="50" y1="56" x2="50" y2="76" stroke="#2D1810" stroke-width="2"/>
+                    <line x1="57" y1="56" x2="55" y2="76" stroke="#2D1810" stroke-width="2"/>
+                    <path d="M31,56 C29,46 38,42 42,42 C41,34 50,28 58,34 C63,38 69,45 69,56 Z" fill="#6E443B" stroke="#2D1810" stroke-width="3" stroke-linejoin="round"/>
+                    <path d="M55,34 C55,31 59,30 60,33 C61,30 65,31 65,34 C65,38 60,41 60,41 C60,41 55,38 55,34 Z" fill="#F6A6B8" stroke="#2D1810" stroke-width="2"/>
+                </svg>
+                <span class="brand-name">Riitz Bakehouse</span>
+            </button>
+
+            <nav class="main-nav">
+                <ul class="nav-list">
+                    <li><button type="button" class="nav-tab active" data-page="home">Home</button></li>
+                    <li><button type="button" class="nav-tab" data-page="about">About</button></li>
+                    <li><button type="button" class="nav-tab" data-page="menu">Menu</button></li>
+                    <li><button type="button" class="nav-tab" data-page="gallery">Gallery</button></li>
+                    <li><button type="button" class="nav-tab" data-page="contact">Contact</button></li>
+                </ul>
+            </nav>
+
+            <div class="header-actions">
+                <button type="button" class="nav-order-btn" data-page="contact">Order Now</button>
+                <button type="button" id="menu-toggle" class="menu-toggle">Menu</button>
+            </div>
+        </div>
+
+        <!-- Mobile Drawer -->
+        <nav id="mobile-drawer" class="mobile-nav-drawer">
+            <ul class="mobile-nav-list">
+                <li><button type="button" class="nav-tab active" data-page="home">Home</button></li>
+                <li><button type="button" class="nav-tab" data-page="about">About</button></li>
+                <li><button type="button" class="nav-tab" data-page="menu">Menu</button></li>
+                <li><button type="button" class="nav-tab" data-page="gallery">Gallery</button></li>
+                <li><button type="button" class="nav-tab" data-page="contact">Contact</button></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!-- =========================================================
+             PAGE 1: HOME
+             ========================================================= -->
+        <div id="page-home" class="page-view active-view">
+            <!-- Full-Viewport Centered Crumbop Hero with Floating Cupcake, Brownie & Cookie -->
+            <section class="hero-section">
+                <!-- Cute Floating Background Stickers -->
+                <svg class="bg-sticker bg-sticker-1" viewBox="0 0 64 64" aria-hidden="true">
+                    <path d="M32,6 L38,24 L56,32 L38,40 L32,58 L26,40 L8,32 L26,24 Z" fill="#FBE28A" stroke="#2D1810" stroke-width="3" stroke-linejoin="round"/>
+                </svg>
+                <svg class="bg-sticker bg-sticker-2" viewBox="0 0 64 64" aria-hidden="true">
+                    <path d="M32,54 C32,54 10,39 10,23 C10,14 18,9 25,13 C29,15 32,19 32,19 C32,19 35,15 39,13 C46,9 54,14 54,23 C54,39 32,54 32,54 Z" fill="#F6A6B8" stroke="#2D1810" stroke-width="3" stroke-linejoin="round"/>
+                </svg>
+                <svg class="bg-sticker bg-sticker-3" viewBox="0 0 64 64" aria-hidden="true">
+                    <polygon points="32,6 39,22 57,24 44,36 47,54 32,45 17,54 20,36 7,24 25,22" fill="#FAD2A8" stroke="#2D1810" stroke-width="3" stroke-linejoin="round"/>
+                </svg>
+                <svg class="bg-sticker bg-sticker-4" viewBox="0 0 64 64" aria-hidden="true">
+                    <circle cx="32" cy="32" r="24" fill="#FFFDF8" stroke="#2D1810" stroke-width="3"/>
+                    <path d="M22,34 Q32,44 42,34" fill="none" stroke="#2D1810" stroke-width="3" stroke-linecap="round"/>
+                    <circle cx="25" cy="26" r="2.5" fill="#2D1810"/>
+                    <circle cx="39" cy="26" r="2.5" fill="#2D1810"/>
+                </svg>
+                <svg class="bg-sticker bg-sticker-5" viewBox="0 0 64 64" aria-hidden="true">
+                    <rect x="14" y="24" width="36" height="16" rx="8" transform="rotate(-25 32 32)" fill="#F6A6B8" stroke="#2D1810" stroke-width="3"/>
+                </svg>
+                <svg class="bg-sticker bg-sticker-6" viewBox="0 0 64 64" aria-hidden="true">
+                    <path d="M32,8 L37,25 L54,32 L37,39 L32,56 L27,39 L10,32 L27,25 Z" fill="#FFFDF8" stroke="#2D1810" stroke-width="3" stroke-linejoin="round"/>
+                </svg>
+
+                <div class="hero-center-wrap">
+                    <span class="hero-kicker">Freshly Baked Happiness • Dehradun • Est. 2022</span>
+                    <h1 class="hero-title">Life is better with sprinkles on top.</h1>
+                    <p class="hero-subtitle">
+                        Handcrafted from scratch by baker Ritikaa B Gulati. Custom bento cakes, cupcakes, fudgy brownies, cookies, and festive hampers baked fresh to order.
+                    </p>
+                    <div class="hero-cta-row">
+                        <button type="button" class="btn btn-primary" data-page="contact">Book a Custom Order</button>
+                        <a href="https://wa.me/919548943667" target="_blank" rel="noopener" class="btn btn-secondary">Order on WhatsApp</a>
+                    </div>
+
+                    <!-- Floating Cupcake, Brownie & Cookie Showcase -->
+                    <div class="hero-treats-stage">
+                        <!-- Floating Cupcake -->
+                        <div class="hero-treat-card treat-cupcake">
+                            <svg class="hero-treat-svg" viewBox="0 0 160 160" aria-label="Artisanal Cupcake">
+                                <polygon points="46,92 114,92 104,136 56,136" fill="#FAD2A8" stroke="#2D1810" stroke-width="4" stroke-linejoin="round"/>
+                                <line x1="64" y1="92" x2="68" y2="136" stroke="#2D1810" stroke-width="2.5"/>
+                                <line x1="80" y1="92" x2="80" y2="136" stroke="#2D1810" stroke-width="2.5"/>
+                                <line x1="96" y1="92" x2="92" y2="136" stroke="#2D1810" stroke-width="2.5"/>
+                                <path d="M40,92 C36,72 54,64 62,64 C60,48 78,36 96,48 C108,56 120,70 120,92 Z" fill="#6E443B" stroke="#2D1810" stroke-width="4" stroke-linejoin="round"/>
+                                <path d="M90,46 C90,39 98,37 100,43 C102,37 110,39 110,46 C110,54 100,60 100,60 C100,60 90,54 90,46 Z" fill="#FBE28A" stroke="#2D1810" stroke-width="3"/>
+                            </svg>
+                            <span class="hero-treat-pill">Custom Cupcakes</span>
+                        </div>
+
+                        <!-- Floating Brownie -->
+                        <div class="hero-treat-card treat-brownie">
+                            <svg class="hero-treat-svg" viewBox="0 0 160 160" aria-label="Fudgy Chocolate Brownie">
+                                <polygon points="28,90 80,68 132,90 80,112" fill="#7B4B3A" stroke="#2D1810" stroke-width="4" stroke-linejoin="round"/>
+                                <polygon points="28,90 80,112 80,136 28,114" fill="#5A3326" stroke="#2D1810" stroke-width="4" stroke-linejoin="round"/>
+                                <polygon points="132,90 80,112 80,136 132,114" fill="#683D2E" stroke="#2D1810" stroke-width="4" stroke-linejoin="round"/>
+                                <path d="M48,88 Q68,98 86,84 Q102,94 114,88" fill="none" stroke="#F6A6B8" stroke-width="5" stroke-linecap="round"/>
+                                <circle cx="78" cy="90" r="6" fill="#FBE28A" stroke="#2D1810" stroke-width="2.5"/>
+                            </svg>
+                            <span class="hero-treat-pill">Fudgy Brownies</span>
+                        </div>
+
+                        <!-- Floating Cookie -->
+                        <div class="hero-treat-card treat-cookie">
+                            <svg class="hero-treat-svg" viewBox="0 0 160 160" aria-label="Chocolate Chip Cookie">
+                                <circle cx="80" cy="82" r="46" fill="#E3A869" stroke="#2D1810" stroke-width="4"/>
+                                <circle cx="62" cy="66" r="6" fill="#2D1810"/>
+                                <circle cx="96" cy="64" r="5.5" fill="#2D1810"/>
+                                <circle cx="80" cy="84" r="7" fill="#2D1810"/>
+                                <circle cx="60" cy="100" r="6" fill="#F6A6B8" stroke="#2D1810" stroke-width="2"/>
+                                <circle cx="100" cy="96" r="6.5" fill="#FBE28A" stroke="#2D1810" stroke-width="2"/>
+                                <circle cx="82" cy="108" r="5" fill="#2D1810"/>
+                            </svg>
+                            <span class="hero-treat-pill">Artisanal Cookies</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Sliding Ticker Below Hero (ONLY 2 SECTIONS: FRESHLY BAKED HAPPINESS & CUSTOM ORDERS) -->
+            <div class="marquee-strip">
+                <div class="marquee-track">
+                    FRESHLY BAKED HAPPINESS <span class="marquee-star">★</span> CUSTOM ORDERS <span class="marquee-star">★</span> FRESHLY BAKED HAPPINESS <span class="marquee-star">★</span> CUSTOM ORDERS <span class="marquee-star">★</span> FRESHLY BAKED HAPPINESS <span class="marquee-star">★</span> CUSTOM ORDERS <span class="marquee-star">★</span> FRESHLY BAKED HAPPINESS <span class="marquee-star">★</span> CUSTOM ORDERS <span class="marquee-star">★</span>
+                </div>
+            </div>
+
+            <!-- Signature Bakes Product Grid -->
+            <section class="section-block reveal">
+                <div class="container">
+                    <div class="section-heading-box">
+                        <span class="section-pill">SIGNATURE BAKES</span>
+                        <h2 class="section-title">Fresh Out of the Oven</h2>
+                        <p class="section-subtitle">Customize flavors, fillings, and themes for birthdays, weddings, and festivals.</p>
+                    </div>
+
+                    <div class="card-grid">
+                        <!-- 1: Warm Cream -->
+                        <article class="product-card card-cream" data-gallery="bento1,bento2,bento3,bento4">
+                            <div class="product-img-frame"></div>
+                            <div class="card-body">
+                                <h3 class="card-title">Bento Cakes</h3>
+                                <p class="card-desc">Mini lunchbox cakes with custom messages and doodles for intimate surprises.</p>
+                                <div class="card-footer-row">
+                                    <span class="card-price">From ₹399 onwards</span>
+                                    <button type="button" class="btn-card-order" data-page="contact">Order</button>
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- 2: Rose Pink -->
+                        <article class="product-card card-rose" data-gallery="bouquet,bouquetTop,bouquetWrap">
+                            <div class="product-img-frame"></div>
+                            <div class="card-body">
+                                <h3 class="card-title">Cupcake Bouquets</h3>
+                                <p class="card-desc">Hand-piped floral buttercream cupcakes arranged as a showstopping gift bouquet.</p>
+                                <div class="card-footer-row">
+                                    <span class="card-price">From ₹499 onwards</span>
+                                    <button type="button" class="btn-card-order" data-page="contact">Order</button>
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- 3: Warm Peach -->
+                        <article class="product-card card-peach" data-gallery="brownie1,brownie2,brownie3">
+                            <div class="product-img-frame"></div>
+                            <div class="card-body">
+                                <h3 class="card-title">Fudgy Brownies</h3>
+                                <p class="card-desc">Rich chocolate brownies loaded with your choice of nuts, chunks, and drizzles.</p>
+                                <div class="card-footer-row">
+                                    <span class="card-price">From ₹299 onwards</span>
+                                    <button type="button" class="btn-card-order" data-page="contact">Order</button>
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- 4: Warm Cream -->
+                        <article class="product-card card-cream" data-gallery="cookie,cookieStack,cookieBox">
+                            <div class="product-img-frame"></div>
+                            <div class="card-body">
+                                <h3 class="card-title">Artisanal Cookies</h3>
+                                <p class="card-desc">Soft-centered, crisp-edged cookies baked fresh with customizable flavors.</p>
+                                <div class="card-footer-row">
+                                    <span class="card-price">From ₹299 onwards</span>
+                                    <button type="button" class="btn-card-order" data-page="contact">Order</button>
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- 5: Rose Pink -->
+                        <article class="product-card card-rose" data-gallery="wedding1,wedding2,engagement1,bday1,butterfly1,chocCake1">
+                            <div class="product-img-frame"></div>
+                            <div class="card-body">
+                                <h3 class="card-title">Layered Celebration Cakes</h3>
+                                <p class="card-desc">Custom tiered cakes for birthdays, anniversaries, engagements, and baby showers.</p>
+                                <div class="card-footer-row">
+                                    <span class="card-price">From ₹699 onwards</span>
+                                    <button type="button" class="btn-card-order" data-page="contact">Order</button>
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- 6: Warm Peach -->
+                        <article class="product-card card-peach" data-gallery="hamper,hamperOpen,hamperFestive">
+                            <div class="product-img-frame"></div>
+                            <div class="card-body">
+                                <h3 class="card-title">Festive Gift Hampers</h3>
+                                <p class="card-desc">Curated treat boxes tailored for Diwali, Christmas, Valentine's Day, and gifting.</p>
+                                <div class="card-footer-row">
+                                    <span class="card-price">From ₹899 onwards</span>
+                                    <button type="button" class="btn-card-order" data-page="contact">Order</button>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Celebration Photo Slider -->
+            <section class="section-block section-tinted reveal">
+                <div class="container">
+                    <div class="section-heading-box">
+                        <span class="section-pill">GALLERY SPOTLIGHT</span>
+                        <h2 class="section-title">Celebration Showcase</h2>
+                        <p class="section-subtitle">Click through our most-loved custom creations from Dehradun.</p>
+                    </div>
+
+                    <div class="slider-wrapper">
+                        <div class="slider-frame">
+                            <div id="slider-stage" class="slider-stage"></div>
+                            <div class="slider-caption">
+                                <span id="slider-tag" class="slider-tag">Custom Bento Cakes</span>
+                                <h3 id="slider-title" class="slider-title">Assorted &amp; Floral Bento Cakes</h3>
+                                <p id="slider-desc">Mini bento cakes in lunchboxes and floral buttercream designs for birthdays and intimate surprises.</p>
+                            </div>
+                        </div>
+                        <div class="slider-controls">
+                            <button type="button" id="prev-slide" class="btn btn-outline">Previous</button>
+                            <span id="slider-counter" class="slider-counter">1 / 4</span>
+                            <button type="button" id="next-slide" class="btn btn-outline">Next</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Why Riitz Bakehouse -->
+            <section class="section-block reveal">
+                <div class="container">
+                    <div class="section-heading-box">
+                        <span class="section-pill">OUR PROMISE</span>
+                        <h2 class="section-title">Why People Love Our Kitchen</h2>
+                        <p class="section-subtitle">Baked personally by Ritikaa B Gulati with care in every single batch.</p>
+                    </div>
+
+                    <div class="three-col-grid">
+                        <div class="info-card card-cream">
+                            <span class="step-pill">01 • FRESH</span>
+                            <h3 class="card-title">100% Homemade &amp; Fresh</h3>
+                            <p>Nothing sits on a shelf. Every cake, brownie, and cookie is baked fresh only after your order is confirmed.</p>
+                        </div>
+                        <div class="info-card card-rose">
+                            <span class="step-pill">02 • BESPOKE</span>
+                            <h3 class="card-title">Tailored Flavors &amp; Ingredients</h3>
+                            <p>Customize sweetness, fillings, and ingredient preferences to match your exact taste and dietary needs.</p>
+                        </div>
+                        <div class="info-card card-peach">
+                            <span class="step-pill">03 • OCCASIONS</span>
+                            <h3 class="card-title">Every Milestone &amp; Festival</h3>
+                            <p>From intimate birthday bento cakes to grand engagement cakes and festive hampers, we design for your theme.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Customer Testimonials -->
+            <section class="section-block section-tinted reveal">
+                <div class="container">
+                    <div class="section-heading-box">
+                        <span class="section-pill">REVIEWS</span>
+                        <h2 class="section-title">Sweet Words from Dehradun</h2>
+                        <p class="section-subtitle">Notes from happy customers who celebrated with Riitz Bakehouse.</p>
+                    </div>
+
+                    <div class="three-col-grid">
+                        <article class="info-card card-cream">
+                            <p class="testimonial-stars">★★★★★</p>
+                            <p class="testimonial-quote">"THE best baked goods in town! I tried the the blueberry cupcakes recently and they were DIVINE.. Thankyou Ritikaa!!"</p>
+                        </article>
+                        <article class="info-card card-rose">
+                            <p class="testimonial-stars">★★★★★</p>
+                            <p class="testimonial-quote">"The nutella brownies and the chocochip cookies were soo scrumptious and mouth-watering. Definitely ordering from here again!!!"</p>
+                        </article>
+                        <article class="info-card card-peach">
+                            <p class="testimonial-stars">★★★★★</p>
+                            <p class="testimonial-quote">"Cupcakes were absolutely amazing and such a delicious cake!!! It tasted just as good as it looked. Thank you so much"</p>
+                        </article>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Final CTA Banner -->
+            <section class="cta-banner reveal">
+                <div class="container cta-inner">
+                    <div>
+                        <h2 class="cta-title">Planning a Celebration in Dehradun?</h2>
+                        <p class="cta-desc">
+                            Open daily from 11:00 AM to 6:00 PM. Pickup at Mohitnagar near Ballupur Chowk (full address shared after order confirmation).
+                        </p>
+                    </div>
+                    <div class="cta-btn-row">
+                        <button type="button" class="btn btn-primary" data-page="contact">Send Order Inquiry</button>
+                        <a href="https://maps.app.goo.gl/GsUHPwtDJE4JQPum7?g_st=aw" target="_blank" rel="noopener" class="btn btn-outline">View Pickup Area</a>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- =========================================================
+             PAGE 2: ABOUT
+             ========================================================= -->
+        <div id="page-about" class="page-view">
+            <section class="page-banner">
+                <div class="container">
+                    <span class="hero-kicker">Since 2022 • Dehradun</span>
+                    <h1 class="page-title">Our Story</h1>
+                    <p class="page-subtitle">Freshly baked happiness from a single-baker artisanal kitchen in Dehradun.</p>
+                </div>
+            </section>
+
+            <section class="section-block reveal">
+                <div class="container two-col-grid">
+                    <div class="baker-card">
+                        <div data-illustration="baker"></div>
+                        <p class="baker-card-name">Ritikaa B Gulati</p>
+                        <p>Founder &amp; Head Baker • Riitz Bakehouse</p>
+                    </div>
+
+                    <div>
+                        <span class="section-pill">THE BAKER</span>
+                        <h2 class="section-title">Meet Ritikaa B Gulati</h2>
+                        <p class="body-para">
+                            Founded in 2022 in Dehradun, Uttarakhand, Riitz Bakehouse began with a simple passion: creating homemade desserts that taste as memorable as they look.
+                        </p>
+                        <p class="body-para">
+                            As a one-woman artisanal bakehouse, Ritikaa personally handles every stage of your order—from discussing your flavor ideas and theme sketches to baking from scratch, decorating by hand, and packing your treats for pickup.
+                        </p>
+                        <p class="body-para">
+                            Whether you are celebrating a milestone wedding or sending a box of warm brownies just because, every batch is made fresh to order with quality ingredients and personal attention.
+                        </p>
+                        <button type="button" class="btn btn-primary" data-page="menu">View Homemade Menu</button>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section-block section-tinted reveal">
+                <div class="container">
+                    <div class="section-heading-box">
+                        <span class="section-pill">CUSTOMIZATION</span>
+                        <h2 class="section-title">Baked for Every Occasion</h2>
+                        <p class="section-subtitle">Complete customization across flavors, ingredients, and themes.</p>
+                    </div>
+
+                    <div class="card-grid">
+                        <article class="info-card card-cream">
+                            <h3 class="card-title">Birthdays &amp; Milestones</h3>
+                            <p>Cute bento cakes, tall layered cakes, and themed cupcake towers customized to match your party colors and favorite flavors.</p>
+                        </article>
+
+                        <article class="info-card card-rose">
+                            <h3 class="card-title">Engagements, Weddings &amp; Baby Showers</h3>
+                            <p>Elegant bespoke cakes and floral cupcake bouquets crafted with delicate piping and personalized toppers for life's biggest moments.</p>
+                        </article>
+
+                        <article class="info-card card-peach">
+                            <h3 class="card-title">Festive Gifting Hampers</h3>
+                            <p>Special seasonal hampers packed with brownies, cookies, and mini bakes for Diwali, Christmas, Valentine's Day, and Rakhi.</p>
+                        </article>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section-block reveal">
+                <div class="container">
+                    <div class="section-heading-box">
+                        <span class="section-pill">EASY ORDERING</span>
+                        <h2 class="section-title">How to Order</h2>
+                        <p class="section-subtitle">Three simple steps from your idea to fresh pickup in Dehradun.</p>
+                    </div>
+
+                    <div class="three-col-grid">
+                        <div class="info-card card-cream">
+                            <span class="step-pill">STEP 1</span>
+                            <h3 class="card-title">Share Your Idea</h3>
+                            <p>Browse our menu and send your occasion date, preferred item, flavor, and design idea via our form or WhatsApp.</p>
+                        </div>
+                        <div class="info-card card-rose">
+                            <span class="step-pill">STEP 2</span>
+                            <h3 class="card-title">Customize &amp; Confirm</h3>
+                            <p>We finalize the size, ingredients, custom quote, and pickup slot between 11:00 AM and 6:00 PM.</p>
+                        </div>
+                        <div class="info-card card-peach">
+                            <span class="step-pill">STEP 3</span>
+                            <h3 class="card-title">Fresh Bake &amp; Pickup</h3>
+                            <p>Your order is baked fresh and ready for pickup at Mohitnagar near Ballupur Chowk (exact address shared upon confirmation).</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- =========================================================
+             PAGE 3: HOMEMADE MENU
+             ========================================================= -->
+        <div id="page-menu" class="page-view">
+            <section class="page-banner">
+                <div class="container">
+                    <span class="hero-kicker">Made to Order • Multi-Photo View</span>
+                    <h1 class="page-title">Homemade Menu</h1>
+                    <p class="page-subtitle">Switch between photos on every product card and customize flavors, ingredients, and designs.</p>
+                </div>
+            </section>
+
+            <section class="section-block reveal">
+                <div class="container">
+                    <div class="filter-bar">
+                        <button type="button" class="filter-btn active" data-category="all">All</button>
+                        <button type="button" class="filter-btn" data-category="cakes">Cakes</button>
+                        <button type="button" class="filter-btn" data-category="cupcakes">Cupcakes</button>
+                        <button type="button" class="filter-btn" data-category="treats">Cookies &amp; Brownies</button>
+                        <button type="button" class="filter-btn" data-category="hampers">Hampers</button>
+                        <button type="button" class="filter-btn" data-category="christmas">Christmas (Limited Time)</button>
+                    </div>
+
+                    <div class="card-grid">
+                        <!-- 1: Bento Cakes -->
+                        <article class="product-card card-cream menu-item-card" data-category="cakes" data-gallery="bento1,bento2,bento3,bento4">
+                            <div class="product-img-frame"></div>
+                            <div class="card-body">
+                                <h2 class="card-title">Bento Cakes</h2>
+                                <p class="card-desc">Mini lunchbox cakes with custom messages, doodles, and flavors—ideal for intimate surprises.</p>
+                                <div class="card-footer-row">
+                                    <span class="card-price">From ₹399 onwards</span>
+                                    <button type="button" class="btn-card-order" data-page="contact">Order</button>
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- 2: Layered & Occasion Cakes -->
+                        <article class="product-card card-rose menu-item-card" data-category="cakes" data-gallery="wedding1,wedding2,engagement1,anniv1,annivBlueberry1,bday1,butterfly1,chocCake1,kidsBday1,babyShower1">
+                            <div class="product-img-frame"></div>
+                            <div class="card-body">
+                                <h2 class="card-title">Layered &amp; Occasion Cakes</h2>
+                                <p class="card-desc">Bespoke celebration cakes for birthdays, anniversaries, engagements, weddings, and baby showers.</p>
+                                <div class="card-footer-row">
+                                    <span class="card-price">From ₹699 onwards</span>
+                                    <button type="button" class="btn-card-order" data-page="contact">Order</button>
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- 3: Cupcake Boxes -->
+                        <article class="product-card card-peach menu-item-card" data-category="cupcakes" data-gallery="cupcakeBox,cupcakeSingle,cupcakeSwirl">
+                            <div class="product-img-frame"></div>
+                            <div class="card-body">
+                                <h2 class="card-title">Cupcake Boxes</h2>
+                                <p class="card-desc">Individual cupcakes or custom-packed boxes of 4, 6, or 12 in your favorite flavors and frostings.</p>
+                                <div class="card-footer-row">
+                                    <span class="card-price">From ₹399 onwards</span>
+                                    <button type="button" class="btn-card-order" data-page="contact">Order</button>
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- 4: Cupcake Towers & Pull-Apart Cupcake Cakes -->
+                        <article class="product-card card-cream menu-item-card" data-category="cupcakes" data-gallery="cupcakeTower,cupcakePullApart,cupcakeTierDetail">
+                            <div class="product-img-frame"></div>
+                            <div class="card-body">
+                                <h2 class="card-title">Cupcake Towers &amp; Pull-Apart Cakes</h2>
+                                <p class="card-desc">Tiered party cupcake towers and pull-apart cupcake cakes shaped for birthdays, weddings, and showers.</p>
+                                <div class="card-footer-row">
+                                    <span class="card-price">From ₹599 onwards</span>
+                                    <button type="button" class="btn-card-order" data-page="contact">Order</button>
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- 5: Floral Cupcake Bouquets -->
+                        <article class="product-card card-rose menu-item-card" data-category="cupcakes" data-gallery="bouquet,bouquetTop,bouquetWrap">
+                            <div class="product-img-frame"></div>
+                            <div class="card-body">
+                                <h2 class="card-title">Floral Cupcake Bouquets</h2>
+                                <p class="card-desc">Hand-piped buttercream flower cupcakes arranged like a bouquet—a memorable celebration gift.</p>
+                                <div class="card-footer-row">
+                                    <span class="card-price">From ₹499 onwards</span>
+                                    <button type="button" class="btn-card-order" data-page="contact">Order</button>
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- 6: Custom Fudgy Brownies -->
+                        <article class="product-card card-peach menu-item-card" data-category="treats" data-gallery="brownie1,brownie2,brownie3">
+                            <div class="product-img-frame"></div>
+                            <div class="card-body">
+                                <h2 class="card-title">Custom Fudgy Brownies</h2>
+                                <p class="card-desc">Rich chocolate brownies customized with nuts, chocolate chunks, drizzles, and festive toppings.</p>
+                                <div class="card-footer-row">
+                                    <span class="card-price">From ₹299 onwards</span>
+                                    <button type="button" class="btn-card-order" data-page="contact">Order</button>
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- 7: Assorted Brownies Box -->
+                        <article class="product-card card-cream menu-item-card" data-category="treats" data-gallery="brownieBox,brownieAssortedTop,brownieGift">
+                            <div class="product-img-frame"></div>
+                            <div class="card-body">
+                                <h2 class="card-title">Assorted Brownies Box</h2>
+                                <p class="card-desc">Curated box featuring multiple brownie flavors—Biscoff, Nutella, walnut, dark chocolate, and blondies.</p>
+                                <div class="card-footer-row">
+                                    <span class="card-price">From ₹599 onwards</span>
+                                    <button type="button" class="btn-card-order" data-page="contact">Order</button>
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- 8: Homemade Custom Cookies -->
+                        <article class="product-card card-rose menu-item-card" data-category="treats" data-gallery="cookie,cookieStack,cookieBox">
+                            <div class="product-img-frame"></div>
+                            <div class="card-body">
+                                <h2 class="card-title">Homemade Custom Cookies</h2>
+                                <p class="card-desc">Soft-centered and crisp-edged cookies baked fresh with customizable flavors and ingredient options.</p>
+                                <div class="card-footer-row">
+                                    <span class="card-price">From ₹299 onwards</span>
+                                    <button type="button" class="btn-card-order" data-page="contact">Order</button>
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- 9: Festive & Occasion Hampers -->
+                        <article class="product-card card-peach menu-item-card" data-category="hampers" data-gallery="hamper,hamperOpen,hamperFestive">
+                            <div class="product-img-frame"></div>
+                            <div class="card-body">
+                                <h2 class="card-title">Festive &amp; Occasion Hampers</h2>
+                                <p class="card-desc">Custom curated boxes of brownies, cookies, and mini bakes for Valentine's, Diwali, and gifting.</p>
+                                <div class="card-footer-row">
+                                    <span class="card-price">From ₹899 onwards</span>
+                                    <button type="button" class="btn-card-order" data-page="contact">Order</button>
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- 10: Christmas Cakes -->
+                        <article class="product-card card-cream menu-item-card" data-category="christmas" data-gallery="xmasCake,xmasCakeSlice,xmasCakeWreath">
+                            <div class="product-img-frame"></div>
+                            <div class="card-body">
+                                <span class="limited-badge">Christmas • Limited Time</span>
+                                <h2 class="card-title">Christmas Cakes</h2>
+                                <p class="card-desc">Rich spiced plum cakes, Yule logs, and festive holiday cakes decorated for Christmas celebrations.</p>
+                                <div class="card-footer-row">
+                                    <span class="card-price">From ₹399 onwards</span>
+                                    <button type="button" class="btn-card-order" data-page="contact">Order</button>
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- 11: Christmas Cupcakes -->
+                        <article class="product-card card-rose menu-item-card" data-category="christmas" data-gallery="xmasCupcake,xmasCupcakeBox,xmasCupcakeTree">
+                            <div class="product-img-frame"></div>
+                            <div class="card-body">
+                                <span class="limited-badge">Christmas • Limited Time</span>
+                                <h2 class="card-title">Christmas Cupcakes</h2>
+                                <p class="card-desc">Holiday cupcake boxes topped with Christmas trees, snowflakes, Santa hats, and festive sprinkles.</p>
+                                <div class="card-footer-row">
+                                    <span class="card-price">From ₹499 onwards</span>
+                                    <button type="button" class="btn-card-order" data-page="contact">Order</button>
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- 12: Christmas Cookies -->
+                        <article class="product-card card-peach menu-item-card" data-category="christmas" data-gallery="xmasCookie,xmasCookieTin,xmasGingerbread">
+                            <div class="product-img-frame"></div>
+                            <div class="card-body">
+                                <span class="limited-badge">Christmas • Limited Time</span>
+                                <h2 class="card-title">Christmas Cookies</h2>
+                                <p class="card-desc">Hand-iced gingerbread men, snowflake sugar cookies, and holiday cookie tins made for gifting.</p>
+                                <div class="card-footer-row">
+                                    <span class="card-price">From ₹499 onwards</span>
+                                    <button type="button" class="btn-card-order" data-page="contact">Order</button>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section-block section-tinted reveal">
+                <div class="container">
+                    <div class="section-heading-box">
+                        <span class="section-pill">PRICING &amp; OPTIONS</span>
+                        <h2 class="section-title">Customization &amp; Ordering Guide</h2>
+                        <p class="section-subtitle">Prices vary depending on size, design complexity, and ingredient choices.</p>
+                    </div>
+
+                    <div class="table-wrapper">
+                        <table class="menu-table">
+                            <thead>
+                                <tr>
+                                    <th>Category</th>
+                                    <th>Formats Available</th>
+                                    <th>Customization Options</th>
+                                    <th>Starting Price</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Bento &amp; Layered Cakes</td>
+                                    <td>Bento, single-tier, multi-tier</td>
+                                    <td>Flavors, ingredients, messages, occasion themes</td>
+                                    <td>Bento from ₹399 onwards • Cakes from ₹699 onwards</td>
+                                </tr>
+                                <tr>
+                                    <td>Cupcakes</td>
+                                    <td>Cupcake boxes, towers, pull-apart cakes, bouquets</td>
+                                    <td>Sponge flavor, frosting colors, floral piping</td>
+                                    <td>Boxes from ₹399 onwards • Bouquets from ₹499 onwards • Towers from ₹599 onwards</td>
+                                </tr>
+                                <tr>
+                                    <td>Cookies &amp; Brownies</td>
+                                    <td>Fudgy brownies, assorted brownie boxes, custom cookies</td>
+                                    <td>Toppings, mix-ins, ingredient preferences</td>
+                                    <td>Brownies &amp; Cookies from ₹299 onwards • Assorted Brownies Box from ₹599 onwards</td>
+                                </tr>
+                                <tr>
+                                    <td>Christmas (Limited Time)</td>
+                                    <td>Christmas cakes, cupcakes, holiday cookies</td>
+                                    <td>Plum cake, gingerbread, festive gift packaging</td>
+                                    <td>Cakes from ₹399 onwards • Cupcakes &amp; Cookies from ₹499 onwards</td>
+                                </tr>
+                                <tr>
+                                    <td>Occasion Hampers</td>
+                                    <td>Small, medium, luxury gift boxes</td>
+                                    <td>Valentine's, Diwali, wedding &amp; party favors</td>
+                                    <td>From ₹899 onwards</td>
+                                </tr>
+                            </tbody>
+                            <tfoot>
+                                <tr>
+                                    <td colspan="4">Pickup daily between 11:00 AM and 6:00 PM at Mohitnagar near Ballupur Chowk, Dehradun.</td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- =========================================================
+             PAGE 4: DEDICATED CELEBRATION GALLERY
+             ========================================================= -->
+        <div id="page-gallery" class="page-view">
+            <section class="page-banner">
+                <div class="container">
+                    <span class="hero-kicker">Custom Orders Showcase</span>
+                    <h1 class="page-title">Bakehouse Gallery</h1>
+                    <p class="page-subtitle">A closer look at custom cakes, bouquets, brownies, and hampers crafted for real celebrations in Dehradun.</p>
+                </div>
+            </section>
+
+            <section class="section-block reveal">
+                <div class="container">
+                    <div class="section-heading-box">
+                        <span class="section-pill">MADE FOR EVERY OCCASION</span>
+                        <h2 class="section-title">Cakes &amp; Baked Goods Archive</h2>
+                        <p class="section-subtitle">Each creation below includes the bake description and the special event it was made for.</p>
+                    </div>
+
+                    <div class="card-grid">
+                        <!-- Gallery Item 1 -->
+                        <article class="product-card card-cream" data-gallery="engagement1,wedding1,wedding2">
+                            <div class="product-img-frame"></div>
+                            <div class="card-body">
+                                <span class="event-badge">Event: Engagement &amp; Wedding</span>
+                                <h3 class="card-title">Tiered Wedding &amp; Engagement Cakes</h3>
+                                <p class="card-desc">[TO REPLACE: Add real cake flavor, tier details, and custom design description.]</p>
+                                <div class="card-footer-row">
+                                    <span class="card-price">Custom Order</span>
+                                    <button type="button" class="btn-card-order" data-page="contact">Request Similar</button>
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- Gallery Item 2 -->
+                        <article class="product-card card-rose" data-gallery="bday1,bday2,butterfly1,butterfly2,chocCake1,chocCake2,kidsBday1,kidsBday2,kidsBday3,kidsBday4,kidsBday5,kidsBday6,kidsBday7,kidsBday8,bento1,bento2,bento3,bento4">
+                            <div class="product-img-frame"></div>
+                            <div class="card-body">
+                                <span class="event-badge">Event: Birthday Celebration</span>
+                                <h3 class="card-title">Birthday &amp; Themed Celebration Cakes</h3>
+                                <p class="card-desc">[TO REPLACE: Add flavor, custom message, and birthday theme description.]</p>
+                                <div class="card-footer-row">
+                                    <span class="card-price">Custom Order</span>
+                                    <button type="button" class="btn-card-order" data-page="contact">Request Similar</button>
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- Gallery Item 3 -->
+                        <article class="product-card card-peach" data-gallery="anniv1,anniv2,annivRed1,annivRed2,annivBlueberry1,annivBlueberry2,cakeDay1,cakeDay2">
+                            <div class="product-img-frame"></div>
+                            <div class="card-body">
+                                <span class="event-badge">Event: Anniversary Gift</span>
+                                <h3 class="card-title">Floral &amp; Blueberry Anniversary Cakes</h3>
+                                <p class="card-desc">[TO REPLACE: Add sponge flavor, frosting palette, and anniversary cake details.]</p>
+                                <div class="card-footer-row">
+                                    <span class="card-price">Custom Order</span>
+                                    <button type="button" class="btn-card-order" data-page="contact">Request Similar</button>
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- Gallery Item 4 -->
+                        <article class="product-card card-cream" data-gallery="babyShower1,mundan1,kidsBday8">
+                            <div class="product-img-frame"></div>
+                            <div class="card-body">
+                                <span class="event-badge">Event: Baby Shower &amp; Mundan</span>
+                                <h3 class="card-title">Baby Shower, Mundan &amp; Milestone Cakes</h3>
+                                <p class="card-desc">[TO REPLACE: Add baby shower or mundan theme colors, cake size, and flavor details.]</p>
+                                <div class="card-footer-row">
+                                    <span class="card-price">Custom Order</span>
+                                    <button type="button" class="btn-card-order" data-page="contact">Request Similar</button>
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- Gallery Item 5 -->
+                        <article class="product-card card-rose" data-gallery="brownie1,brownie2,brownie3">
+                            <div class="product-img-frame"></div>
+                            <div class="card-body">
+                                <span class="event-badge">Event: Festive &amp; Gifting</span>
+                                <h3 class="card-title">Assorted &amp; Drizzled Brownie Boxes</h3>
+                                <p class="card-desc">[TO REPLACE: Add assorted brownie flavors, toppings, and gift packaging notes.]</p>
+                                <div class="card-footer-row">
+                                    <span class="card-price">Custom Order</span>
+                                    <button type="button" class="btn-card-order" data-page="contact">Request Similar</button>
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- Gallery Item 6 -->
+                        <article class="product-card card-peach" data-gallery="blueberryFlower1,blueberryFlower2,xmasCake,xmasCookie">
+                            <div class="product-img-frame"></div>
+                            <div class="card-body">
+                                <span class="event-badge">Event: Custom &amp; Seasonal</span>
+                                <h3 class="card-title">Floral "With Love" &amp; Seasonal Bakes</h3>
+                                <p class="card-desc">[TO REPLACE: Add custom message cake details and seasonal holiday options.]</p>
+                                <div class="card-footer-row">
+                                    <span class="card-price">Custom Order</span>
+                                    <button type="button" class="btn-card-order" data-page="contact">Request Similar</button>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- =========================================================
+             PAGE 5: ORDER & CONTACT
+             ========================================================= -->
+        <div id="page-contact" class="page-view">
+            <section class="page-banner">
+                <div class="container">
+                    <span class="hero-kicker">Book Your Bake</span>
+                    <h1 class="page-title">Order &amp; Contact</h1>
+                    <p class="page-subtitle">Tell us about your occasion, preferred flavors, and pickup date—we will bake it fresh.</p>
+                </div>
+            </section>
+
+            <section class="section-block reveal">
+                <div class="container two-col-grid">
+                    <!-- Left Column: Direct Contact & Pickup Details -->
+                    <div class="contact-panel">
+                        <h2 class="section-title">Get in Touch</h2>
+                        <p class="body-para">
+                            Have a custom cake design or hamper idea? Reach out directly on WhatsApp, call us, or fill out the inquiry form.
+                        </p>
+
+                        <div class="info-block">
+                            <h3 class="info-heading">Phone &amp; WhatsApp</h3>
+                            <p class="info-text"><a href="tel:+919548943667">+91 9548943667</a></p>
+                            <div class="quick-btn-row">
+                                <a href="https://wa.me/919548943667" target="_blank" rel="noopener" class="btn btn-primary">Chat on WhatsApp</a>
+                                <a href="tel:+919548943667" class="btn btn-outline">Call Now</a>
+                            </div>
+                        </div>
+
+                        <div class="info-block">
+                            <h3 class="info-heading">Opening Hours</h3>
+                            <p class="info-text">11:00 AM – 6:00 PM (Daily)</p>
+                        </div>
+
+                        <div class="info-block">
+                            <h3 class="info-heading">Pickup Area</h3>
+                            <p class="info-text">Mohitnagar near Ballupur Chowk, Dehradun, Uttarakhand</p>
+                            <p class="info-note">Note: Full home kitchen address is shared directly after your order is confirmed.</p>
+                            <a href="https://maps.app.goo.gl/GsUHPwtDJE4JQPum7?g_st=aw" target="_blank" rel="noopener" class="btn btn-small">Open Area on Google Maps</a>
+                        </div>
+
+                        <div class="info-block">
+                            <h3 class="info-heading">Email &amp; Instagram</h3>
+                            <p class="info-text">Email: <a href="mailto:riitz_bakehouse@gmail.com">riitz_bakehouse@gmail.com</a></p>
+                            <p class="info-text">Instagram: <a href="https://instagram.com/riitz_bakehouse" target="_blank" rel="noopener">@riitz_bakehouse</a></p>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Validated Order Inquiry Form -->
+                    <div class="form-panel">
+                        <h2 class="section-title">Custom Order Inquiry</h2>
+                        <p class="body-para">Fill in your details below and we will get back to you with flavor options and pricing.</p>
+
+                        <form id="contact-form" action="mailto:riitz_bakehouse@gmail.com" method="post" enctype="text/plain">
+                            <div class="form-group">
+                                <label for="customer-name" class="form-label">Your Full Name *</label>
+                                <input type="text" id="customer-name" name="customerName" class="form-input" minlength="2" maxlength="60" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="customer-phone" class="form-label">Phone / WhatsApp Number *</label>
+                                <input type="text" id="customer-phone" name="customerPhone" class="form-input" minlength="10" maxlength="15" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="customer-email" class="form-label">Email Address *</label>
+                                <input type="email" id="customer-email" name="customerEmail" class="form-input" required>
+                            </div>
+
+                            <div class="form-group">
+                                <span class="form-label">What would you like to order? *</span>
+                                <div class="radio-stack">
+                                    <label class="choice-label">
+                                        <input type="radio" name="productType" value="Bento or Layered Cake" checked> Bento / Layered Cake
+                                    </label>
+                                    <label class="choice-label">
+                                        <input type="radio" name="productType" value="Cupcakes or Bouquet"> Cupcakes / Bouquet / Tower
+                                    </label>
+                                    <label class="choice-label">
+                                        <input type="radio" name="productType" value="Cookies or Brownies"> Cookies &amp; Brownies
+                                    </label>
+                                    <label class="choice-label">
+                                        <input type="radio" name="productType" value="Custom Gift Hamper"> Festive / Gift Hamper
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="order-details" class="form-label">Occasion, Flavor &amp; Customization Details *</label>
+                                <input type="text" id="order-details" name="orderDetails" class="form-input" minlength="5" maxlength="200" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="guest-count" class="form-label">Estimated Quantity / Servings</label>
+                                <input type="number" id="guest-count" name="guestCount" class="form-input" value="1">
+                            </div>
+
+                            <div class="form-group">
+                                <label class="choice-label">
+                                    <input type="checkbox" id="custom-ingredient" name="customIngredient" value="Yes"> I need specific ingredient or dietary customization (e.g., eggless / reduced sugar)
+                                </label>
+                            </div>
+
+                            <button type="submit" id="submit-btn" class="btn btn-primary btn-full">Send Order Inquiry</button>
+                            <div id="form-feedback" class="form-feedback"></div>
+                        </form>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Sticky WhatsApp Floating CTA -->
+    <a href="https://wa.me/919548943667" target="_blank" rel="noopener" class="sticky-whatsapp">WhatsApp Us</a>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container footer-grid">
+            <div>
+                <h3 class="footer-heading">Riitz Bakehouse</h3>
+                <p class="footer-text">Freshly Baked Happiness by Ritikaa B Gulati. Homemade artisanal cakes, cupcakes, brownies, cookies, and custom hampers in Dehradun since 2022.</p>
+            </div>
+            <div>
+                <h3 class="footer-heading">Quick Links</h3>
+                <ul class="footer-links">
+                    <li><button type="button" class="footer-link-btn" data-page="home">Home</button></li>
+                    <li><button type="button" class="footer-link-btn" data-page="about">About the Baker</button></li>
+                    <li><button type="button" class="footer-link-btn" data-page="menu">Homemade Menu</button></li>
+                    <li><button type="button" class="footer-link-btn" data-page="gallery">Bakehouse Gallery</button></li>
+                    <li><button type="button" class="footer-link-btn" data-page="contact">Order &amp; Contact</button></li>
+                </ul>
+            </div>
+            <div>
+                <h3 class="footer-heading">Visit &amp; Contact</h3>
+                <p class="footer-text">Hours: 11:00 AM – 6:00 PM</p>
+                <p class="footer-text">Pickup: Mohitnagar near Ballupur Chowk, Dehradun</p>
+                <p class="footer-text">Phone / WhatsApp: <a href="tel:+919548943667">+91 9548943667</a></p>
+                <p class="footer-text">Email: <a href="mailto:riitz_bakehouse@gmail.com">riitz_bakehouse@gmail.com</a></p>
+                <p class="footer-text">Instagram: <a href="https://instagram.com/riitz_bakehouse" target="_blank" rel="noopener">@riitz_bakehouse</a></p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Riitz Bakehouse. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            // Helper to render uploaded photo with automatic fallback to SVG illustration
+            function buildPhotoSlide(src, altText, fallbackSvg) {
+                return '<div class="photo-render-wrap" style="display:flex;align-items:center;justify-content:center;width:100%;height:100%;">' +
+                           '<img src="' + src + '" alt="' + altText + '" class="bake-photo" onerror="this.style.display=\'none\'; this.nextElementSibling.style.display=\'flex\';">' +
+                           '<div style="display:none;align-items:center;justify-content:center;width:100%;">' + fallbackSvg + '</div>' +
+                       '</div>';
+            }
+
+            // 1. Custom SVG Illustrations + All Uploaded Photos Shared So Far
+            const illustrations = {
+                bento: {
+                    label: "Photo 1: Front View",
+                    svg: '<svg viewBox="0 0 180 180"><rect x="26" y="106" width="128" height="44" rx="14" fill="#FFFDF8" stroke="#2D1810" stroke-width="4"/><ellipse cx="90" cy="84" rx="50" ry="20" fill="#F6A6B8" stroke="#2D1810" stroke-width="4"/><path d="M40,84 L40,114 C40,126 140,126 140,114 L140,84" fill="#F6A6B8" stroke="#2D1810" stroke-width="4"/><ellipse cx="90" cy="84" rx="50" ry="20" fill="#FDF2E3" stroke="#2D1810" stroke-width="4"/><path d="M84,80 C84,74 90,72 90,77 C90,72 96,74 96,80 C96,87 90,92 90,92 C90,92 84,87 84,80 Z" fill="#E85A71" stroke="#2D1810" stroke-width="2.5"/></svg>'
+                },
+                bento1: {
+                    label: "Bento Trio Box",
+                    svg: buildPhotoSlide("images/bento cakes 1.png", "Assorted Bento Cakes in Lunchboxes", '<svg viewBox="0 0 180 180"><ellipse cx="90" cy="84" rx="50" ry="20" fill="#F6A6B8" stroke="#2D1810" stroke-width="4"/></svg>')
+                },
+                bento2: {
+                    label: "Floral Bento Cake",
+                    svg: buildPhotoSlide("images/bento cakes 2.png", "Floral Bento Cake", '<svg viewBox="0 0 180 180"><ellipse cx="90" cy="84" rx="50" ry="20" fill="#FAD2A8" stroke="#2D1810" stroke-width="4"/></svg>')
+                },
+                bento3: {
+                    label: "Happy Birthday Bento",
+                    svg: buildPhotoSlide("images/bento cakes 3.png", "Pink Happy Birthday Bento Cake", '<svg viewBox="0 0 180 180"><ellipse cx="90" cy="84" rx="50" ry="20" fill="#F6A6B8" stroke="#2D1810" stroke-width="4"/></svg>')
+                },
+                bento4: {
+                    label: "Sunflower Petal Bento",
+                    svg: buildPhotoSlide("images/bento cakes 4.png", "Sunflower Petal Bento Cake", '<svg viewBox="0 0 180 180"><ellipse cx="90" cy="84" rx="50" ry="20" fill="#FBE28A" stroke="#2D1810" stroke-width="4"/></svg>')
+                },
+                wedding1: {
+                    label: "Wedding Cake (View 1)",
+                    svg: buildPhotoSlide("images/wedding cake 1.png", "Two-Tier White & Red Rose Wedding Cake", '<svg viewBox="0 0 180 180"><rect x="40" y="96" width="100" height="42" rx="10" fill="#FFFDF8" stroke="#2D1810" stroke-width="4"/></svg>')
+                },
+                wedding2: {
+                    label: "Wedding Cake (View 2)",
+                    svg: buildPhotoSlide("images/wedding cake 2.png", "Two-Tier Floral Wedding Cake", '<svg viewBox="0 0 180 180"><rect x="40" y="96" width="100" height="42" rx="10" fill="#F6A6B8" stroke="#2D1810" stroke-width="4"/></svg>')
+                },
+                engagement1: {
+                    label: "3-Tier Engagement Cake",
+                    svg: buildPhotoSlide("images/engagement cake.png", "Three-Tier Blush & Rose Engagement Cake", '<svg viewBox="0 0 180 180"><rect x="40" y="96" width="100" height="42" rx="10" fill="#F6A6B8" stroke="#2D1810" stroke-width="4"/></svg>')
+                },
+                anniv1: {
+                    label: "3-Tier Anniversary Cake 1",
+                    svg: buildPhotoSlide("images/aniversary cake 1.png", "Three-Tier Floral Anniversary Cake", '<svg viewBox="0 0 180 180"><rect x="40" y="96" width="100" height="42" rx="10" fill="#F6A6B8" stroke="#2D1810" stroke-width="4"/></svg>')
+                },
+                anniv2: {
+                    label: "3-Tier Anniversary Cake 2",
+                    svg: buildPhotoSlide("images/aniversary cake 2.png", "Three-Tier Pink & Rose Anniversary Cake", '<svg viewBox="0 0 180 180"><rect x="40" y="96" width="100" height="42" rx="10" fill="#FAD2A8" stroke="#2D1810" stroke-width="4"/></svg>')
+                },
+                annivRed1: {
+                    label: "Rose Anniversary Top",
+                    svg: buildPhotoSlide("images/aniversary cake1.png", "Red & White Rose Anniversary Cake Top View", '<svg viewBox="0 0 180 180"><circle cx="90" cy="90" r="46" fill="#F6A6B8" stroke="#2D1810" stroke-width="4"/></svg>')
+                },
+                annivRed2: {
+                    label: "Rose Anniversary Side",
+                    svg: buildPhotoSlide("images/aniversary cake2.png", "Red & White Rose Anniversary Cake Side View", '<svg viewBox="0 0 180 180"><circle cx="90" cy="90" r="46" fill="#FAD2A8" stroke="#2D1810" stroke-width="4"/></svg>')
+                },
+                annivBlueberry1: {
+                    label: "Blueberry Anniversary 1",
+                    svg: buildPhotoSlide("images/aniversary blueberry cake 1.png", "Pink & White Blueberry Anniversary Cake", '<svg viewBox="0 0 180 180"><circle cx="90" cy="90" r="46" fill="#F6A6B8" stroke="#2D1810" stroke-width="4"/></svg>')
+                },
+                annivBlueberry2: {
+                    label: "Blueberry Anniversary 2",
+                    svg: buildPhotoSlide("images/aniversary blueberry cake 2.png", "Pearl & Rose Blueberry Anniversary Cake", '<svg viewBox="0 0 180 180"><circle cx="90" cy="90" r="46" fill="#FBE28A" stroke="#2D1810" stroke-width="4"/></svg>')
+                },
+                bday1: {
+                    label: "Floral Birthday Cake 1",
+                    svg: buildPhotoSlide("images/bday cake 1.png", "Pink Floral Birthday Cake", '<svg viewBox="0 0 180 180"><circle cx="90" cy="90" r="46" fill="#F6A6B8" stroke="#2D1810" stroke-width="4"/></svg>')
+                },
+                bday2: {
+                    label: "Floral Birthday Cake 2",
+                    svg: buildPhotoSlide("images/bday cake 2.png", "Pink Floral Birthday Cake Angle", '<svg viewBox="0 0 180 180"><circle cx="90" cy="90" r="46" fill="#FAD2A8" stroke="#2D1810" stroke-width="4"/></svg>')
+                },
+                blueberryFlower1: {
+                    label: "Daisy With Love Cake 1",
+                    svg: buildPhotoSlide("images/blueberry cake 2.png", "Pink Daisy With Love Cake", '<svg viewBox="0 0 180 180"><circle cx="90" cy="90" r="46" fill="#F6A6B8" stroke="#2D1810" stroke-width="4"/></svg>')
+                },
+                blueberryFlower2: {
+                    label: "Daisy With Love Cake 2",
+                    svg: buildPhotoSlide("images/Blueberry flower cake.png", "Pink Floral With Love Cake", '<svg viewBox="0 0 180 180"><circle cx="90" cy="90" r="46" fill="#FAD2A8" stroke="#2D1810" stroke-width="4"/></svg>')
+                },
+                butterfly1: {
+                    label: "Butterfly Cake 1",
+                    svg: buildPhotoSlide("images/butterfly cake 1.png", "Yellow & Pink Butterfly Swirl Cake", '<svg viewBox="0 0 180 180"><circle cx="90" cy="90" r="46" fill="#FBE28A" stroke="#2D1810" stroke-width="4"/></svg>')
+                },
+                butterfly2: {
+                    label: "Butterfly Cake 2",
+                    svg: buildPhotoSlide("images/butterfly cake 2.png", "Yellow & Pink Butterfly Cake Angle", '<svg viewBox="0 0 180 180"><circle cx="90" cy="90" r="46" fill="#F6A6B8" stroke="#2D1810" stroke-width="4"/></svg>')
+                },
+                cakeDay1: {
+                    label: "Caramel Floral Cake 1",
+                    svg: buildPhotoSlide("images/cake of the day.png", "Caramel Floral Celebration Cake", '<svg viewBox="0 0 180 180"><circle cx="90" cy="90" r="46" fill="#FAD2A8" stroke="#2D1810" stroke-width="4"/></svg>')
+                },
+                cakeDay2: {
+                    label: "Caramel Floral Cake 2",
+                    svg: buildPhotoSlide("images/Cake of the day 2.png", "Caramel Floral Cake Top View", '<svg viewBox="0 0 180 180"><circle cx="90" cy="90" r="46" fill="#FBE28A" stroke="#2D1810" stroke-width="4"/></svg>')
+                },
+                chocCake1: {
+                    label: "Chocolate Truffle Cake 1",
+                    svg: buildPhotoSlide("images/Chocolate cake.png", "Loaded Chocolate Truffle Square Cake", '<svg viewBox="0 0 180 180"><rect x="40" y="64" width="100" height="72" rx="12" fill="#683D2E" stroke="#2D1810" stroke-width="4"/></svg>')
+                },
+                chocCake2: {
+                    label: "Chocolate Truffle Cake 2",
+                    svg: buildPhotoSlide("images/chocolate cake 2.png", "Chocolate Truffle Cake Angle", '<svg viewBox="0 0 180 180"><rect x="40" y="64" width="100" height="72" rx="12" fill="#7B4B3A" stroke="#2D1810" stroke-width="4"/></svg>')
+                },
+                kidsBday1: {
+                    label: "1st Birthday Tier Cake",
+                    svg: buildPhotoSlide("images/Children bday cakes 1.png", "Two-Tier 1st Birthday Cake", '<svg viewBox="0 0 180 180"><rect x="40" y="96" width="100" height="42" rx="10" fill="#FAD2A8" stroke="#2D1810" stroke-width="4"/></svg>')
+                },
+                kidsBday2: {
+                    label: "Jurassic World Cake",
+                    svg: buildPhotoSlide("images/Children bday cakes 2.png", "Jurassic World Themed Birthday Cake", '<svg viewBox="0 0 180 180"><circle cx="90" cy="90" r="46" fill="#4D8B55" stroke="#2D1810" stroke-width="4"/></svg>')
+                },
+                kidsBday3: {
+                    label: "Spiderman Tier Cake",
+                    svg: buildPhotoSlide("images/Children bday cakes 3.png", "Two-Tier Spiderman Birthday Cake", '<svg viewBox="0 0 180 180"><rect x="40" y="96" width="100" height="42" rx="10" fill="#F6A6B8" stroke="#2D1810" stroke-width="4"/></svg>')
+                },
+                kidsBday4: {
+                    label: "Space Rocket 7th Cake",
+                    svg: buildPhotoSlide("images/Children bday cakes 4.png", "Two-Tier Space Rocket Birthday Cake", '<svg viewBox="0 0 180 180"><rect x="40" y="96" width="100" height="42" rx="10" fill="#FBE28A" stroke="#2D1810" stroke-width="4"/></svg>')
+                },
+                kidsBday5: {
+                    label: "Avengers Tier Cake",
+                    svg: buildPhotoSlide("images/Children bday cakes 5.png", "Two-Tier Avengers Birthday Cake", '<svg viewBox="0 0 180 180"><rect x="40" y="96" width="100" height="42" rx="10" fill="#FAD2A8" stroke="#2D1810" stroke-width="4"/></svg>')
+                },
+                kidsBday6: {
+                    label: "Danny Star Cake",
+                    svg: buildPhotoSlide("images/Children bday cakes 6.png", "Red Star Piped Birthday Cake with Cupcakes", '<svg viewBox="0 0 180 180"><circle cx="90" cy="90" r="46" fill="#F6A6B8" stroke="#2D1810" stroke-width="4"/></svg>')
+                },
+                kidsBday7: {
+                    label: "Naruto Anime Cake",
+                    svg: buildPhotoSlide("images/Children bday cakes 7.png", "Naruto Themed Birthday Cake", '<svg viewBox="0 0 180 180"><circle cx="90" cy="90" r="46" fill="#FAD2A8" stroke="#2D1810" stroke-width="4"/></svg>')
+                },
+                kidsBday8: {
+                    label: "1-Month Elephant Cake",
+                    svg: buildPhotoSlide("images/Children bday cakes 8.png", "One Month Old Elephant Cake", '<svg viewBox="0 0 180 180"><circle cx="90" cy="90" r="46" fill="#FFFDF8" stroke="#2D1810" stroke-width="4"/></svg>')
+                },
+                mundan1: {
+                    label: "Happy Mundan Cake",
+                    svg: buildPhotoSlide("images/Children's cakes 1.png", "Two-Tier Yellow & White Mundan Cake", '<svg viewBox="0 0 180 180"><rect x="40" y="96" width="100" height="42" rx="10" fill="#FBE28A" stroke="#2D1810" stroke-width="4"/></svg>')
+                },
+                babyShower1: {
+                    label: "Baby Shower Rosette Cake",
+                    svg: buildPhotoSlide("images/Children's cakes 2.png", "Pink & Blue Rosette Baby Shower Cake", '<svg viewBox="0 0 180 180"><circle cx="90" cy="90" r="46" fill="#F6A6B8" stroke="#2D1810" stroke-width="4"/></svg>')
+                },
+                cupcakeBox: {
+                    label: "Photo 1: Box of 6",
+                    svg: '<svg viewBox="0 0 180 180"><rect x="28" y="54" width="124" height="88" rx="14" fill="#FFFDF8" stroke="#2D1810" stroke-width="4"/><circle cx="64" cy="82" r="16" fill="#F6A6B8" stroke="#2D1810" stroke-width="3"/><circle cx="116" cy="82" r="16" fill="#FAD2A8" stroke="#2D1810" stroke-width="3"/><circle cx="64" cy="118" r="16" fill="#FBE28A" stroke="#2D1810" stroke-width="3"/><circle cx="116" cy="118" r="16" fill="#F6A6B8" stroke="#2D1810" stroke-width="3"/></svg>'
+                },
+                cupcakeSingle: {
+                    label: "Photo 2: Single Cupcake",
+                    svg: '<svg viewBox="0 0 180 180"><polygon points="56,96 124,96 114,142 66,142" fill="#FAD2A8" stroke="#2D1810" stroke-width="4" stroke-linejoin="round"/><path d="M50,96 C46,74 64,66 72,66 C70,50 88,38 106,50 C118,58 130,72 130,96 Z" fill="#F6A6B8" stroke="#2D1810" stroke-width="4"/><circle cx="92" cy="40" r="8" fill="#FBE28A" stroke="#2D1810" stroke-width="3"/></svg>'
+                },
+                cupcakeSwirl: {
+                    label: "Photo 3: Choco Swirl",
+                    svg: '<svg viewBox="0 0 180 180"><polygon points="56,96 124,96 114,142 66,142" fill="#FFFDF8" stroke="#2D1810" stroke-width="4" stroke-linejoin="round"/><path d="M50,96 C46,74 64,66 72,66 C70,50 88,38 106,50 C118,58 130,72 130,96 Z" fill="#6E443B" stroke="#2D1810" stroke-width="4"/><circle cx="84" cy="72" r="4" fill="#FBE28A"/><circle cx="102" cy="78" r="4" fill="#F6A6B8"/></svg>'
+                },
+                cupcakeTower: {
+                    label: "Photo 1: 3-Tier Tower",
+                    svg: '<svg viewBox="0 0 180 180"><rect x="28" y="138" width="124" height="12" rx="6" fill="#2D1810"/><rect x="48" y="96" width="84" height="10" rx="5" fill="#2D1810"/><rect x="85" y="68" width="10" height="72" fill="#FBE28A" stroke="#2D1810" stroke-width="3"/><polygon points="54,116 74,116 71,138 57,138" fill="#FAD2A8" stroke="#2D1810" stroke-width="3"/><circle cx="64" cy="112" r="11" fill="#F6A6B8" stroke="#2D1810" stroke-width="3"/><polygon points="106,116 126,116 123,138 109,138" fill="#FAD2A8" stroke="#2D1810" stroke-width="3"/><circle cx="116" cy="112" r="11" fill="#FBE28A" stroke="#2D1810" stroke-width="3"/><polygon points="78,74 102,74 98,96 82,96" fill="#FAD2A8" stroke="#2D1810" stroke-width="3"/><circle cx="90" cy="68" r="13" fill="#FFFDF8" stroke="#2D1810" stroke-width="3"/></svg>'
+                },
+                cupcakePullApart: {
+                    label: "Photo 2: Pull-Apart Cake",
+                    svg: '<svg viewBox="0 0 180 180"><circle cx="72" cy="78" r="20" fill="#F6A6B8" stroke="#2D1810" stroke-width="3.5"/><circle cx="108" cy="78" r="20" fill="#F6A6B8" stroke="#2D1810" stroke-width="3.5"/><circle cx="62" cy="108" r="20" fill="#FAD2A8" stroke="#2D1810" stroke-width="3.5"/><circle cx="90" cy="114" r="20" fill="#FBE28A" stroke="#2D1810" stroke-width="3.5"/><circle cx="118" cy="108" r="20" fill="#FAD2A8" stroke="#2D1810" stroke-width="3.5"/></svg>'
+                },
+                cupcakeTierDetail: {
+                    label: "Photo 3: Party Stand",
+                    svg: '<svg viewBox="0 0 180 180"><rect x="38" y="128" width="104" height="14" rx="7" fill="#F6A6B8" stroke="#2D1810" stroke-width="3.5"/><rect x="58" y="88" width="64" height="14" rx="7" fill="#FBE28A" stroke="#2D1810" stroke-width="3.5"/><rect x="84" y="64" width="12" height="64" fill="#FFFDF8" stroke="#2D1810" stroke-width="3"/><circle cx="90" cy="54" r="14" fill="#FAD2A8" stroke="#2D1810" stroke-width="3.5"/></svg>'
+                },
+                bouquet: {
+                    label: "Photo 1: Bouquet Wrap",
+                    svg: '<svg viewBox="0 0 180 180"><polygon points="52,96 128,96 108,158 72,158" fill="#FDF2E3" stroke="#2D1810" stroke-width="4" stroke-linejoin="round"/><circle cx="66" cy="76" r="22" fill="#F6A6B8" stroke="#2D1810" stroke-width="4"/><circle cx="66" cy="76" r="8" fill="#FBE28A" stroke="#2D1810" stroke-width="3"/><circle cx="114" cy="76" r="22" fill="#FAD2A8" stroke="#2D1810" stroke-width="4"/><circle cx="114" cy="76" r="8" fill="#FBE28A" stroke="#2D1810" stroke-width="3"/><circle cx="90" cy="54" r="24" fill="#FFFDF8" stroke="#2D1810" stroke-width="4"/><circle cx="90" cy="54" r="9" fill="#F6A6B8" stroke="#2D1810" stroke-width="3"/></svg>'
+                },
+                bouquetTop: {
+                    label: "Photo 2: Floral Piping",
+                    svg: '<svg viewBox="0 0 180 180"><circle cx="90" cy="90" r="54" fill="#FDF2E3" stroke="#2D1810" stroke-width="4"/><circle cx="90" cy="64" r="18" fill="#F6A6B8" stroke="#2D1810" stroke-width="3"/><circle cx="66" cy="102" r="18" fill="#FAD2A8" stroke="#2D1810" stroke-width="3"/><circle cx="114" cy="102" r="18" fill="#FBE28A" stroke="#2D1810" stroke-width="3"/><circle cx="90" cy="90" r="14" fill="#FFFDF8" stroke="#2D1810" stroke-width="3"/></svg>'
+                },
+                bouquetWrap: {
+                    label: "Photo 3: Ribbon Finish",
+                    svg: '<svg viewBox="0 0 180 180"><polygon points="56,84 124,84 106,154 74,154" fill="#F6A6B8" stroke="#2D1810" stroke-width="4"/><rect x="74" y="114" width="32" height="10" fill="#FBE28A" stroke="#2D1810" stroke-width="2.5"/><circle cx="74" cy="68" r="20" fill="#FFFDF8" stroke="#2D1810" stroke-width="3.5"/><circle cx="106" cy="68" r="20" fill="#FAD2A8" stroke="#2D1810" stroke-width="3.5"/></svg>'
+                },
+                brownie1: {
+                    label: "Assorted Brownies Box",
+                    svg: buildPhotoSlide("images/brownies 1.png", "Assorted Drizzled Brownies Box", '<svg viewBox="0 0 180 180"><rect x="34" y="64" width="112" height="78" rx="12" fill="#683D2E" stroke="#2D1810" stroke-width="4"/></svg>')
+                },
+                brownie2: {
+                    label: "Festive Brownie Squares",
+                    svg: buildPhotoSlide("images/brownies 2.png", "Drizzled Brownie Squares with Diyas", '<svg viewBox="0 0 180 180"><rect x="34" y="64" width="112" height="78" rx="12" fill="#FAD2A8" stroke="#2D1810" stroke-width="4"/></svg>')
+                },
+                brownie3: {
+                    label: "Pistachio & Caramel Brownies",
+                    svg: buildPhotoSlide("images/brownies 3.png", "Pistachio, Caramel & Chocolate Drizzled Brownies", '<svg viewBox="0 0 180 180"><rect x="34" y="64" width="112" height="78" rx="12" fill="#7B4B3A" stroke="#2D1810" stroke-width="4"/></svg>')
+                },
+                brownieBox: {
+                    label: "Photo 1: Assorted Box",
+                    svg: '<svg viewBox="0 0 180 180"><rect x="28" y="54" width="124" height="88" rx="14" fill="#FFFDF8" stroke="#2D1810" stroke-width="4"/><rect x="42" y="66" width="42" height="30" rx="6" fill="#683D2E" stroke="#2D1810" stroke-width="3"/><rect x="96" y="66" width="42" height="30" rx="6" fill="#FAD2A8" stroke="#2D1810" stroke-width="3"/><rect x="42" y="104" width="42" height="30" rx="6" fill="#7B4B3A" stroke="#2D1810" stroke-width="3"/><rect x="96" y="104" width="42" height="30" rx="6" fill="#F6A6B8" stroke="#2D1810" stroke-width="3"/></svg>'
+                },
+                brownieAssortedTop: {
+                    label: "Photo 2: 6-Flavor Mix",
+                    svg: '<svg viewBox="0 0 180 180"><rect x="34" y="60" width="112" height="76" rx="12" fill="#5A3326" stroke="#2D1810" stroke-width="4"/><line x1="72" y1="60" x2="72" y2="136" stroke="#2D1810" stroke-width="3"/><line x1="108" y1="60" x2="108" y2="136" stroke="#2D1810" stroke-width="3"/><line x1="34" y1="98" x2="146" y2="98" stroke="#2D1810" stroke-width="3"/><circle cx="53" cy="79" r="6" fill="#FBE28A"/><circle cx="90" cy="117" r="6" fill="#F6A6B8"/></svg>'
+                },
+                brownieGift: {
+                    label: "Photo 3: Ribbon Gift Box",
+                    svg: '<svg viewBox="0 0 180 180"><rect x="34" y="68" width="112" height="72" rx="12" fill="#FAD2A8" stroke="#2D1810" stroke-width="4"/><rect x="82" y="68" width="16" height="72" fill="#2D1810"/><path d="M90,68 C74,48 60,60 76,68 Z" fill="#F6A6B8" stroke="#2D1810" stroke-width="3"/><path d="M90,68 C106,48 120,60 104,68 Z" fill="#F6A6B8" stroke="#2D1810" stroke-width="3"/></svg>'
+                },
+                cookie: {
+                    label: "Photo 1: Choco Chip",
+                    svg: '<svg viewBox="0 0 180 180"><circle cx="90" cy="94" r="52" fill="#E3A869" stroke="#2D1810" stroke-width="4"/><circle cx="70" cy="76" r="7" fill="#2D1810"/><circle cx="108" cy="74" r="6" fill="#2D1810"/><circle cx="90" cy="96" r="8" fill="#2D1810"/><circle cx="68" cy="114" r="6" fill="#F6A6B8" stroke="#2D1810" stroke-width="2"/><circle cx="112" cy="110" r="7" fill="#FBE28A" stroke="#2D1810" stroke-width="2"/></svg>'
+                },
+                cookieStack: {
+                    label: "Photo 2: Cookie Stack",
+                    svg: '<svg viewBox="0 0 180 180"><ellipse cx="90" cy="126" rx="48" ry="14" fill="#D49555" stroke="#2D1810" stroke-width="4"/><ellipse cx="90" cy="106" rx="48" ry="14" fill="#E3A869" stroke="#2D1810" stroke-width="4"/><ellipse cx="90" cy="86" rx="48" ry="14" fill="#D49555" stroke="#2D1810" stroke-width="4"/><ellipse cx="90" cy="66" rx="48" ry="14" fill="#E3A869" stroke="#2D1810" stroke-width="4"/></svg>'
+                },
+                cookieBox: {
+                    label: "Photo 3: Cookie Tin",
+                    svg: '<svg viewBox="0 0 180 180"><circle cx="90" cy="92" r="54" fill="#F6A6B8" stroke="#2D1810" stroke-width="4"/><circle cx="76" cy="82" r="16" fill="#E3A869" stroke="#2D1810" stroke-width="3"/><circle cx="108" cy="86" r="16" fill="#E3A869" stroke="#2D1810" stroke-width="3"/><circle cx="90" cy="112" r="16" fill="#E3A869" stroke="#2D1810" stroke-width="3"/></svg>'
+                },
+                hamper: {
+                    label: "Photo 1: Gift Hamper",
+                    svg: '<svg viewBox="0 0 180 180"><rect x="38" y="86" width="104" height="62" rx="12" fill="#FAD2A8" stroke="#2D1810" stroke-width="4"/><rect x="32" y="74" width="116" height="18" rx="8" fill="#FBE28A" stroke="#2D1810" stroke-width="4"/><rect x="82" y="74" width="16" height="74" fill="#F6A6B8" stroke="#2D1810" stroke-width="3.5"/><path d="M90,74 C72,50 56,64 74,74 Z" fill="#F6A6B8" stroke="#2D1810" stroke-width="3.5"/><path d="M90,74 C108,50 124,64 106,74 Z" fill="#F6A6B8" stroke="#2D1810" stroke-width="3.5"/></svg>'
+                },
+                hamperOpen: {
+                    label: "Photo 2: Open Basket",
+                    svg: '<svg viewBox="0 0 180 180"><rect x="34" y="88" width="112" height="56" rx="12" fill="#FFFDF8" stroke="#2D1810" stroke-width="4"/><circle cx="64" cy="84" r="18" fill="#F6A6B8" stroke="#2D1810" stroke-width="3.5"/><circle cx="92" cy="78" r="20" fill="#E3A869" stroke="#2D1810" stroke-width="3.5"/><rect x="106" y="68" width="26" height="24" rx="6" fill="#683D2E" stroke="#2D1810" stroke-width="3.5"/></svg>'
+                },
+                hamperFestive: {
+                    label: "Photo 3: Festive Tag",
+                    svg: '<svg viewBox="0 0 180 180"><rect x="40" y="66" width="100" height="78" rx="14" fill="#F6A6B8" stroke="#2D1810" stroke-width="4"/><polygon points="90,82 96,96 112,98 100,108 103,124 90,116 77,124 80,108 68,98 84,96" fill="#FBE28A" stroke="#2D1810" stroke-width="3"/></svg>'
+                },
+                xmasCake: {
+                    label: "Photo 1: Holiday Cake",
+                    svg: '<svg viewBox="0 0 180 180"><rect x="38" y="86" width="104" height="56" rx="12" fill="#683D2E" stroke="#2D1810" stroke-width="4"/><path d="M38,96 Q54,112 70,96 Q86,112 102,96 Q118,112 134,96 L142,96 L142,86 L38,86 Z" fill="#FFFDF8" stroke="#2D1810" stroke-width="3.5"/><circle cx="84" cy="76" r="8" fill="#E85A71" stroke="#2D1810" stroke-width="2.5"/><circle cx="98" cy="76" r="8" fill="#E85A71" stroke="#2D1810" stroke-width="2.5"/></svg>'
+                },
+                xmasCakeSlice: {
+                    label: "Photo 2: Plum Loaf",
+                    svg: '<svg viewBox="0 0 180 180"><polygon points="44,128 96,64 136,128" fill="#7B4B3A" stroke="#2D1810" stroke-width="4" stroke-linejoin="round"/><circle cx="88" cy="102" r="5" fill="#F6A6B8"/><circle cx="104" cy="112" r="5" fill="#FBE28A"/><circle cx="76" cy="116" r="5" fill="#FFFDF8"/></svg>'
+                },
+                xmasCakeWreath: {
+                    label: "Photo 3: Wreath Top",
+                    svg: '<svg viewBox="0 0 180 180"><circle cx="90" cy="92" r="50" fill="#FFFDF8" stroke="#2D1810" stroke-width="4"/><circle cx="90" cy="92" r="32" fill="none" stroke="#4D8B55" stroke-width="12" stroke-dasharray="12 6"/><circle cx="90" cy="60" r="7" fill="#E85A71" stroke="#2D1810" stroke-width="2"/></svg>'
+                },
+                xmasCupcake: {
+                    label: "Photo 1: Tree Swirl",
+                    svg: '<svg viewBox="0 0 180 180"><polygon points="56,104 124,104 114,144 66,144" fill="#E85A71" stroke="#2D1810" stroke-width="4"/><polygon points="90,42 54,104 126,104" fill="#4D8B55" stroke="#2D1810" stroke-width="4" stroke-linejoin="round"/><polygon points="90,28 94,38 104,40 96,47 98,57 90,52 82,57 84,47 76,40 86,38" fill="#FBE28A" stroke="#2D1810" stroke-width="2.5"/></svg>'
+                },
+                xmasCupcakeBox: {
+                    label: "Photo 2: Holiday Box",
+                    svg: '<svg viewBox="0 0 180 180"><rect x="30" y="58" width="120" height="84" rx="14" fill="#FFFDF8" stroke="#2D1810" stroke-width="4"/><circle cx="66" cy="84" r="15" fill="#4D8B55" stroke="#2D1810" stroke-width="3"/><circle cx="114" cy="84" r="15" fill="#E85A71" stroke="#2D1810" stroke-width="3"/><circle cx="66" cy="118" r="15" fill="#FBE28A" stroke="#2D1810" stroke-width="3"/><circle cx="114" cy="118" r="15" fill="#FAD2A8" stroke="#2D1810" stroke-width="3"/></svg>'
+                },
+                xmasCupcakeTree: {
+                    label: "Photo 3: Santa Frosting",
+                    svg: '<svg viewBox="0 0 180 180"><polygon points="58,100 122,100 112,142 68,142" fill="#FAD2A8" stroke="#2D1810" stroke-width="4"/><path d="M54,100 L90,48 L126,100 Z" fill="#E85A71" stroke="#2D1810" stroke-width="4"/><circle cx="90" cy="44" r="10" fill="#FFFDF8" stroke="#2D1810" stroke-width="3"/></svg>'
+                },
+                xmasCookie: {
+                    label: "Photo 1: Gingerbread",
+                    svg: '<svg viewBox="0 0 180 180"><circle cx="90" cy="56" r="18" fill="#C97E44" stroke="#2D1810" stroke-width="4"/><rect x="64" y="74" width="52" height="52" rx="16" fill="#C97E44" stroke="#2D1810" stroke-width="4"/><circle cx="84" cy="52" r="2.5" fill="#FFFDF8"/><circle cx="96" cy="52" r="2.5" fill="#FFFDF8"/><circle cx="90" cy="90" r="4" fill="#E85A71"/><circle cx="90" cy="106" r="4" fill="#4D8B55"/></svg>'
+                },
+                xmasCookieTin: {
+                    label: "Photo 2: Festive Tin",
+                    svg: '<svg viewBox="0 0 180 180"><circle cx="90" cy="92" r="54" fill="#E85A71" stroke="#2D1810" stroke-width="4"/><circle cx="90" cy="92" r="42" fill="#FFFDF8" stroke="#2D1810" stroke-width="3"/><polygon points="90,62 98,82 120,84 103,98 108,118 90,107 72,118 77,98 60,84 82,82" fill="#FBE28A" stroke="#2D1810" stroke-width="3"/></svg>'
+                },
+                xmasGingerbread: {
+                    label: "Photo 3: Iced Snowflake",
+                    svg: '<svg viewBox="0 0 180 180"><circle cx="90" cy="92" r="50" fill="#FAD2A8" stroke="#2D1810" stroke-width="4"/><line x1="90" y1="54" x2="90" y2="130" stroke="#FFFDF8" stroke-width="6" stroke-linecap="round"/><line x1="52" y1="92" x2="128" y2="92" stroke="#FFFDF8" stroke-width="6" stroke-linecap="round"/><line x1="64" y1="66" x2="116" y2="118" stroke="#FFFDF8" stroke-width="5" stroke-linecap="round"/><line x1="116" y1="66" x2="64" y2="118" stroke="#FFFDF8" stroke-width="5" stroke-linecap="round"/></svg>'
+                },
+                baker: {
+                    label: "Ritikaa B Gulati",
+                    svg: '<svg viewBox="0 0 180 180"><circle cx="90" cy="90" r="76" fill="#FFFDF8" stroke="#2D1810" stroke-width="4"/><path d="M54,66 C48,46 72,38 90,46 C108,38 132,46 126,66 L122,82 L58,82 Z" fill="#FFFFFF" stroke="#2D1810" stroke-width="4" stroke-linejoin="round"/><circle cx="90" cy="104" r="24" fill="#FAD2A8" stroke="#2D1810" stroke-width="4"/><circle cx="82" cy="100" r="3" fill="#2D1810"/><circle cx="98" cy="100" r="3" fill="#2D1810"/><path d="M84,110 Q90,116 96,110" fill="none" stroke="#2D1810" stroke-width="3" stroke-linecap="round"/><path d="M56,154 C60,132 120,132 124,154" fill="#F6A6B8" stroke="#2D1810" stroke-width="4"/></svg>'
+                }
+            };
+
+            // Initialize Baker Illustration
+            const singleSlots = document.querySelectorAll("[data-illustration]");
+            for (let i = 0; i < singleSlots.length; i++) {
+                const key = singleSlots[i].getAttribute("data-illustration");
+                if (illustrations[key]) {
+                    singleSlots[i].innerHTML = illustrations[key].svg;
+                }
+            }
+
+            // Initialize Multi-Photo Switchers on Every Product & Gallery Card
+            const galleryCards = document.querySelectorAll("[data-gallery]");
+            for (let i = 0; i < galleryCards.length; i++) {
+                const card = galleryCards[i];
+                const frame = card.querySelector(".product-img-frame");
+                const keys = card.getAttribute("data-gallery").split(",");
+                if (!frame || keys.length === 0) {
+                    continue;
+                }
+
+                let photoIndex = 0;
+
+                function renderCardPhoto(idx) {
+                    const item = illustrations[keys[idx]] || illustrations.bento;
+                    let dotsHtml = "";
+                    for (let d = 0; d < keys.length; d++) {
+                        const activeClass = d === idx ? " active" : "";
+                        dotsHtml += '<button type="button" class="photo-dot' + activeClass + '" data-dot="' + d + '" aria-label="View photo ' + (d + 1) + '"></button>';
+                    }
+
+                    frame.innerHTML =
+                        '<span class="photo-angle-tag">' + item.label + '</span>' +
+                        item.svg +
+                        '<div class="multi-photo-controls">' +
+                            '<button type="button" class="photo-nav-btn prev-photo-btn">Prev</button>' +
+                            '<div class="photo-dots-row">' + dotsHtml + '</div>' +
+                            '<button type="button" class="photo-nav-btn next-photo-btn">Next</button>' +
+                        '</div>';
+
+                    const prevPhotoBtn = frame.querySelector(".prev-photo-btn");
+                    const nextPhotoBtn = frame.querySelector(".next-photo-btn");
+                    const dotBtns = frame.querySelectorAll(".photo-dot");
+
+                    if (prevPhotoBtn) {
+                        prevPhotoBtn.addEventListener("click", function () {
+                            photoIndex = (photoIndex - 1 + keys.length) % keys.length;
+                            renderCardPhoto(photoIndex);
+                        });
+                    }
+
+                    if (nextPhotoBtn) {
+                        nextPhotoBtn.addEventListener("click", function () {
+                            photoIndex = (photoIndex + 1) % keys.length;
+                            renderCardPhoto(photoIndex);
+                        });
+                    }
+
+                    for (let b = 0; b < dotBtns.length; b++) {
+                        dotBtns[b].addEventListener("click", function (e) {
+                            const targetIdx = parseInt(e.currentTarget.getAttribute("data-dot"), 10);
+                            photoIndex = targetIdx;
+                            renderCardPhoto(photoIndex);
+                        });
+                    }
+                }
+
+                renderCardPhoto(0);
+            }
+
+            // 2. Multi-Page View Switching & Mobile Menu Toggle
+            const menuToggle = document.getElementById("menu-toggle");
+            const mobileDrawer = document.getElementById("mobile-drawer");
+            const navTabs = document.querySelectorAll(".nav-tab");
+            const pageViews = document.querySelectorAll(".page-view");
+            const pageTriggers = document.querySelectorAll("[data-page]");
+
+            function switchPage(targetPage) {
+                for (let i = 0; i < pageViews.length; i++) {
+                    pageViews[i].classList.remove("active-view");
+                }
+                const activeView = document.getElementById("page-" + targetPage);
+                if (activeView) {
+                    activeView.classList.add("active-view");
+                }
+
+                for (let j = 0; j < navTabs.length; j++) {
+                    navTabs[j].classList.remove("active");
+                    if (navTabs[j].getAttribute("data-page") === targetPage) {
+                        navTabs[j].classList.add("active");
+                    }
+                }
+
+                if (mobileDrawer && mobileDrawer.classList.contains("open")) {
+                    mobileDrawer.classList.remove("open");
+                    if (menuToggle) {
+                        menuToggle.textContent = "Menu";
+                    }
+                }
+
+                window.scrollTo(0, 0);
+                revealSectionsOnScroll();
+            }
+
+            for (let i = 0; i < pageTriggers.length; i++) {
+                pageTriggers[i].addEventListener("click", function (e) {
+                    const targetPage = e.currentTarget.getAttribute("data-page");
+                    if (targetPage) {
+                        switchPage(targetPage);
+                    }
+                });
+            }
+
+            if (menuToggle && mobileDrawer) {
+                menuToggle.addEventListener("click", function () {
+                    mobileDrawer.classList.toggle("open");
+                    menuToggle.textContent = mobileDrawer.classList.contains("open") ? "Close" : "Menu";
+                });
+            }
+
+            // 3. Ganache-Inspired Smooth Slide-Up Scroll Animations
+            const revealElements = document.querySelectorAll(".reveal");
+
+            function revealSectionsOnScroll() {
+                const triggerLine = window.innerHeight * 0.94;
+                for (let i = 0; i < revealElements.length; i++) {
+                    const rect = revealElements[i].getBoundingClientRect();
+                    if (rect.top < triggerLine) {
+                        revealElements[i].classList.remove("before-scroll");
+                        revealElements[i].classList.add("visible");
+                    }
+                }
+            }
+
+            for (let i = 0; i < revealElements.length; i++) {
+                const rect = revealElements[i].getBoundingClientRect();
+                if (rect.top >= window.innerHeight * 0.94) {
+                    revealElements[i].classList.add("before-scroll");
+                }
+            }
+
+            window.addEventListener("scroll", revealSectionsOnScroll);
+            revealSectionsOnScroll();
+
+            // 4. Falling Bakery Sprinkles Trailing Behind Mouse Cursor
+            const sprinkleLayer = document.getElementById("sprinkle-layer");
+            const sprinkleColors = ["#F6A6B8", "#FAD2A8", "#2D1810", "#FBE28A"];
+            let lastSprinkleTime = 0;
+
+            function spawnCursorSprinkle(clientX, clientY) {
+                if (!sprinkleLayer) {
+                    return;
+                }
+                const sprinkle = document.createElement("span");
+                sprinkle.className = "cursor-sprinkle";
+
+                const colorIndex = Math.floor(Math.random() * sprinkleColors.length);
+                const driftX = Math.floor(Math.random() * 28) - 14;
+                const spinDeg = Math.floor(Math.random() * 160) - 80;
+                const offsetX = Math.floor(Math.random() * 14) - 7;
+                const offsetY = Math.floor(Math.random() * 10) + 4;
+
+                sprinkle.style.backgroundColor = sprinkleColors[colorIndex];
+                sprinkle.style.left = (clientX + offsetX) + "px";
+                sprinkle.style.top = (clientY + offsetY) + "px";
+
+                sprinkleLayer.appendChild(sprinkle);
+
+                setTimeout(function () {
+                    sprinkle.style.opacity = "0";
+                    sprinkle.style.transform = "translate(" + driftX + "px, 56px) rotate(" + spinDeg + "deg)";
+                }, 20);
+
+                setTimeout(function () {
+                    sprinkle.remove();
+                }, 800);
+            }
+
+            document.addEventListener("mousemove", function (e) {
+                const now = Date.now();
+                if (now - lastSprinkleTime > 45) {
+                    lastSprinkleTime = now;
+                    spawnCursorSprinkle(e.clientX, e.clientY);
+                }
+            });
+
+            // 5. Interactive Celebration Photo Slider (Home Page)
+            const sliderStage = document.getElementById("slider-stage");
+            const sliderTag = document.getElementById("slider-tag");
+            const sliderTitle = document.getElementById("slider-title");
+            const sliderDesc = document.getElementById("slider-desc");
+            const sliderCounter = document.getElementById("slider-counter");
+            const prevBtn = document.getElementById("prev-slide");
+            const nextBtn = document.getElementById("next-slide");
+
+            if (sliderStage && sliderTitle && sliderDesc && prevBtn && nextBtn) {
+                const slides = [
+                    {
+                        art: illustrations.bento1.svg,
+                        bg: "#F6A6B8",
+                        tag: "Custom Bento Cakes",
+                        title: "Assorted & Floral Bento Cakes",
+                        desc: "Mini bento cakes in lunchboxes and floral buttercream designs for birthdays and intimate surprises."
+                    },
+                    {
+                        art: illustrations.engagement1.svg,
+                        bg: "#FAD2A8",
+                        tag: "Weddings & Engagements",
+                        title: "Tiered Wedding & Engagement Cakes",
+                        desc: "Multi-tier celebration cakes adorned with fresh roses and elegant toppers."
+                    },
+                    {
+                        art: illustrations.brownie1.svg,
+                        bg: "#FDF2E3",
+                        tag: "Brownies & Boxes",
+                        title: "Assorted Drizzled Brownie Boxes",
+                        desc: "Rich fudgy brownies topped with chocolate, caramel, and pistachio drizzles."
+                    },
+                    {
+                        art: illustrations.anniv1.svg,
+                        bg: "#FBE28A",
+                        tag: "Anniversaries & Milestones",
+                        title: "Anniversary, Birthday & Baby Cakes",
+                        desc: "Custom cakes crafted for anniversaries, birthdays, baby showers, mundan ceremonies, and milestones."
+                    }
+                ];
+
+                let currentSlide = 0;
+
+                function updateSlider(index) {
+                    const slide = slides[index];
+                    sliderStage.innerHTML = slide.art;
+                    sliderStage.style.backgroundColor = slide.bg;
+                    if (sliderTag) {
+                        sliderTag.textContent = slide.tag;
+                    }
+                    sliderTitle.textContent = slide.title;
+                    sliderDesc.textContent = slide.desc;
+                    if (sliderCounter) {
+                        sliderCounter.textContent = (index + 1) + " / " + slides.length;
+                    }
+                }
+
+                updateSlider(0);
+
+                nextBtn.addEventListener("click", function () {
+                    currentSlide = (currentSlide + 1) % slides.length;
+                    updateSlider(currentSlide);
+                });
+
+                prevBtn.addEventListener("click", function () {
+                    currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+                    updateSlider(currentSlide);
+                });
+
+                setInterval(function () {
+                    currentSlide = (currentSlide + 1) % slides.length;
+                    updateSlider(currentSlide);
+                }, 5000);
+            }
+
+            // 6. Product Category Filter Tabs (Menu Page)
+            const filterButtons = document.querySelectorAll(".filter-btn");
+            const menuCards = document.querySelectorAll(".menu-item-card");
+
+            for (let i = 0; i < filterButtons.length; i++) {
+                filterButtons[i].addEventListener("click", function (e) {
+                    const clickedButton = e.currentTarget;
+                    const selectedCategory = clickedButton.getAttribute("data-category");
+
+                    for (let j = 0; j < filterButtons.length; j++) {
+                        filterButtons[j].classList.remove("active");
+                    }
+                    clickedButton.classList.add("active");
+
+                    for (let k = 0; k < menuCards.length; k++) {
+                        const cardCategory = menuCards[k].getAttribute("data-category");
+                        if (selectedCategory === "all" || cardCategory === selectedCategory) {
+                            menuCards[k].classList.remove("hidden");
+                        } else {
+                            menuCards[k].classList.add("hidden");
+                        }
+                    }
+                });
+            }
+
+            // 7. Interactive Order Inquiry Form Validation (Contact Page)
+            const contactForm = document.getElementById("contact-form");
+            const formFeedback = document.getElementById("form-feedback");
+
+            if (contactForm && formFeedback) {
+                contactForm.addEventListener("submit", function () {
+                    const nameInput = document.getElementById("customer-name").value.trim();
+                    const phoneInput = document.getElementById("customer-phone").value.trim();
+                    const emailInput = document.getElementById("customer-email").value.trim();
+                    const detailsInput = document.getElementById("order-details").value.trim();
+
+                    formFeedback.classList.remove("error", "success");
+
+                    if (nameInput.length < 2) {
+                        formFeedback.textContent = "Please enter your full name (at least 2 characters).";
+                        formFeedback.classList.add("error");
+                        return;
+                    }
+
+                    if (phoneInput.length < 10) {
+                        formFeedback.textContent = "Please enter a valid 10-digit phone or WhatsApp number.";
+                        formFeedback.classList.add("error");
+                        return;
+                    }
+
+                    if (emailInput.indexOf("@") === -1 || emailInput.indexOf(".") === -1) {
+                        formFeedback.textContent = "Please enter a valid email address.";
+                        formFeedback.classList.add("error");
+                        return;
+                    }
+
+                    if (detailsInput.length < 5) {
+                        formFeedback.textContent = "Please add a few details about your occasion or flavor request.";
+                        formFeedback.classList.add("error");
+                        return;
+                    }
+
+                    formFeedback.textContent = "Thank you, " + nameInput + "! Opening your email app to send your inquiry to Riitz Bakehouse.";
+                    formFeedback.classList.add("success");
+                });
+            }
+        });
+    </script>
+</body>
+</html>
